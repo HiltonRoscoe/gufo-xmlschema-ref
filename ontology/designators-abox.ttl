@@ -1,0 +1,74 @@
+@prefix xsdref: <https://hiltonroscoe.com/ns/gufo/xsdref#> .
+@prefix xptr: <https://hiltonroscoe.com/ns/gufo/xptr#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xsdref#designators-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xsdref#> ;
+    dc:title "XSD component designator examples"@en ;
+    rdfs:comment "The purchase-order type path from the examples, one publication, one processor, and one run. Definitions of the classes stay in ontology/designators.ttl."@en .
+
+xsdref:componentDesignatorsCr a xsdref:CandidateRecommendationPublication , markup:HostSpecification ;
+    rdfs:label "XSD component designators, 19 January 2010"@en ;
+    markup:defines xsdref:componentDesignatorLanguage .
+
+xsdref:componentDesignatorLanguage a xsdref:ComponentDesignatorLanguage ;
+    rdfs:label "component designator language"@en .
+
+xsdref:poSchema a xsdref:SchemaDesignator ;
+    rdfs:label "purchase-order schema"@en .
+
+xsdref:poPurchaseOrderType a xsdref:CanonicalSchemaComponentDesignator ;
+    xsdref:hasSchemaDesignator xsdref:poSchema ;
+    xsdref:hasRelativeDesignator xsdref:poRelative ;
+    xsdref:hasCanonicalPath xsdref:poTypePath ;
+    rdfs:label "purchaseOrderType designator"@en .
+
+xsdref:poAlias a xsdref:CanonicalSchemaComponentDesignator ;
+    xsdref:hasSchemaDesignator xsdref:poSchema ;
+    xsdref:hasRelativeDesignator xsdref:poRelative ;
+    xsdref:hasCanonicalPath xsdref:poTypePath ;
+    rdfs:label "purchaseOrderType designator, same canonical form"@en .
+
+xsdref:poDesignatorEquality a xsdref:DesignatorEquality ;
+    xsdref:equates xsdref:poPurchaseOrderType , xsdref:poAlias .
+
+xsdref:poRelative a xsdref:RelativeSchemaComponentDesignator ;
+    xptr:hasPointerPart xsdref:poXscdPart ;
+    rdfs:label "purchase-order relative designator"@en .
+
+xsdref:poXscdPart a xsdref:XscdPointerPart ;
+    xptr:hasScheme xsdref:xscdScheme ;
+    xptr:hasSchemeData xsdref:poTypePath ;
+    rdfs:label "xscd pointer part for purchaseOrderType"@en .
+
+xsdref:poTypePath a xsdref:CanonicalSchemaComponentPath ;
+    xsdref:hasStep xsdref:poTypeStep ;
+    xsdref:selects xsdref:poDesignated ;
+    rdfs:label "path /type::purchaseOrderType"@en .
+
+xsdref:poTypeStep a xsdref:CanonicalStep ;
+    xsdref:hasAxis xsdref:typeAxis ;
+    xsdref:hasNameTest xsdref:poTypeName ;
+    rdfs:label "type step for purchaseOrderType"@en .
+
+xsdref:poTypeName a xsdref:CanonicalQNameNameTest ;
+    xsdref:localName "purchaseOrderType" ;
+    rdfs:label "purchaseOrderType"@en .
+
+xsdref:poDesignated a xsdref:DesignatedComponent ;
+    xsdref:hasKind xsdref:complexTypeDefinitionKind ;
+    rdfs:label "designated purchaseOrderType"@en .
+
+xsdref:poSimpleType a xsdref:DesignatedSimpleTypeDefinition ;
+    xsdref:hasKind xsdref:simpleTypeDefinitionKind ;
+    rdfs:label "designated simple type definition"@en .
+
+xsdref:poProcessor a xsdref:XscdProcessor ;
+    rdfs:label "sample xscd processor"@en .
+
+xsdref:poRun a xsdref:PathInterpretation ;
+    xsdref:interprets xsdref:poPurchaseOrderType ;
+    rdfs:label "sample interpretation of purchaseOrderType"@en .
