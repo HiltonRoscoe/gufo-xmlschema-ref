@@ -62,6 +62,10 @@ xsdref:poDesignated a xsdref:DesignatedComponent ;
     xsdref:hasKind xsdref:complexTypeDefinitionKind ;
     rdfs:label "designated purchaseOrderType"@en .
 
+xsdref:poSimpleType a xsdref:DesignatedSimpleTypeDefinition ;
+    xsdref:hasKind xsdref:simpleTypeDefinitionKind ;
+    rdfs:label "designated simple type definition"@en .
+
 xsdref:poProcessor a xsdref:XscdProcessor ;
     rdfs:label "sample xscd processor"@en .
 

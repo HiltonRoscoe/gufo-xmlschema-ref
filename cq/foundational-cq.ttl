@@ -52,6 +52,7 @@ xsdref:cq-imports-xpointer a cq:Question ;
         ASK { <https://hiltonroscoe.com/ns/gufo/xsdref#> owl:imports <https://hiltonroscoe.com/ns/gufo/xptr#pointer> }
         """ .
 
+# The purchase-order individual is the canonical form, which section 3.2 maps to a URI.
 xsdref:cq-absolute-is-uri a cq:Question ;
     cq:id "absolute-designator-is-uri" ;
     cq:polarity "positive" ;
@@ -61,6 +62,64 @@ xsdref:cq-absolute-is-uri a cq:Question ;
         PREFIX xsdref: <https://hiltonroscoe.com/ns/gufo/xsdref#>
         PREFIX uri: <https://hiltonroscoe.com/ns/gufo/uri#>
         ASK { xsdref:poPurchaseOrderType a uri:URI }
+        """ .
+
+xsdref:cq-canonical-subclass-uri a cq:Question ;
+    cq:id "canonical-designator-subclasses-uri" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xsdref: <https://hiltonroscoe.com/ns/gufo/xsdref#>
+        PREFIX uri: <https://hiltonroscoe.com/ns/gufo/uri#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK { xsdref:CanonicalSchemaComponentDesignator rdfs:subClassOf uri:URI }
+        """ .
+
+xsdref:cq-schema-aligns-iri a cq:Question ;
+    cq:id "schema-designator-aligns-with-iri" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xsdref: <https://hiltonroscoe.com/ns/gufo/xsdref#>
+        PREFIX iri: <https://hiltonroscoe.com/ns/gufo/iri#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xsdref:SchemaDesignator markup:alignsWith iri:IRI }
+        """ .
+
+xsdref:cq-absolute-aligns-iri a cq:Question ;
+    cq:id "absolute-designator-aligns-with-iri" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xsdref: <https://hiltonroscoe.com/ns/gufo/xsdref#>
+        PREFIX iri: <https://hiltonroscoe.com/ns/gufo/iri#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xsdref:AbsoluteSchemaComponentDesignator markup:alignsWith iri:IRI }
+        """ .
+
+xsdref:cq-simple-type-aligns a cq:Question ;
+    cq:id "designated-simple-type-aligns-with-simple-type-definition" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xsdref: <https://hiltonroscoe.com/ns/gufo/xsdref#>
+        PREFIX xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xsdref:DesignatedSimpleTypeDefinition markup:alignsWith xsddt:SimpleTypeDefinition }
+        """ .
+
+xsdref:cq-simple-type-individual a cq:Question ;
+    cq:id "designated-simple-type-is-designated-component" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xsdref: <https://hiltonroscoe.com/ns/gufo/xsdref#>
+        ASK { xsdref:poSimpleType a xsdref:DesignatedComponent }
         """ .
 
 xsdref:cq-relative-is-pointer a cq:Question ;
@@ -115,6 +174,44 @@ xsdref:cq-aligns a cq:Question ;
         PREFIX xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#>
         PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
         ASK { xsdref:DesignatedComponent markup:alignsWith xsdstr:SchemaComponent }
+        """ .
+
+xsdref:cq-schema-beyond-not-uri a cq:Question ;
+    cq:id "schema-designator-beyond-us-ascii-disjoint-uri" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xsdref:SchemaDesignatorBeyondUsAscii ;
+    cq:right uri:URI .
+
+xsdref:cq-absolute-beyond-not-uri a cq:Question ;
+    cq:id "absolute-designator-beyond-us-ascii-disjoint-uri" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xsdref:AbsoluteSchemaComponentDesignatorBeyondUsAscii ;
+    cq:right uri:URI .
+
+xsdref:cq-schema-not-a-uri-subclass a cq:Question ;
+    cq:id "schema-designator-is-not-a-uri" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xsdref: <https://hiltonroscoe.com/ns/gufo/xsdref#> .
+        @prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        xsdref:SchemaDesignator rdfs:subClassOf uri:URI .
+        xsdref:probeSchemaBeyond a xsdref:SchemaDesignatorBeyondUsAscii .
+        """ .
+
+xsdref:cq-absolute-not-a-uri-subclass a cq:Question ;
+    cq:id "absolute-designator-is-not-a-uri" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xsdref: <https://hiltonroscoe.com/ns/gufo/xsdref#> .
+        @prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        xsdref:AbsoluteSchemaComponentDesignator rdfs:subClassOf uri:URI .
+        xsdref:probeAbsoluteBeyond a xsdref:AbsoluteSchemaComponentDesignatorBeyondUsAscii .
         """ .
 
 xsdref:cq-schema-not-absolute a cq:Question ;

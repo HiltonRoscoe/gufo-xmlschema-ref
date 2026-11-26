@@ -16,8 +16,10 @@
         Structures and datatypes are earlier or later editions than the ontologies
         that model the Recommendations of 5 April 2012, so those ontologies are
         not imported. URI and XPointer are the same documents and dates, so the
-        spine imports them. The canonical designator is a URI, so the IRI ontology
-        is not imported.
+        spine imports them. The cited IRI edition string is not exactly
+        RFC 3987, January 2005, so the IRI ontology is not imported.
+        Schema and absolute designators align with iri:IRI. The canonical
+        designator is a URI.
     """@en .
 
 xsdref:citedXsd11Structures a markup:ReferencedPublication ;
@@ -38,7 +40,7 @@ xsdref:citedXsd11Datatypes a markup:ReferencedPublication ;
     rdfs:label "XSD 1.1 Part 2 as cited by component designators"@en ;
     cit:citedEdition "XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes, World Wide Web Consortium, 20 June 2008" ;
     cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xsddt#> ;
-    rdfs:comment "The dated entry is the Working Draft of 20 June 2008. The modeled ontology is the Recommendation of 5 April 2012. T2. Not imported. This owner axiom is false of a simple type a path designates: a datatype that classifies values is a gufo:Type and is not an abstract individual. xsddt:SimpleTypeDefinition and xsddt:Datatype are not subclassed and not redeclared. A designator is not a datatype, so there is no markup:alignsWith to a datatype class."@en .
+    rdfs:comment "The dated entry is the Working Draft of 20 June 2008. The modeled ontology is the Recommendation of 5 April 2012. T2. Not imported. Section 4.5.1 designates the simple type definition. xsdref:DesignatedSimpleTypeDefinition aligns with xsddt:SimpleTypeDefinition. That class is not a superclass and is not redeclared. The edition difference is an rdfs:comment on the alignment triple in ontology/alignment.ttl."@en .
 
 <https://hiltonroscoe.com/ns/gufo/xsddt#> cit:modeledEdition "W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes, W3C Recommendation 5 April 2012" .
 
@@ -52,7 +54,7 @@ xsdref:citedUri a markup:ReferencedPublication ;
     rdfs:label "RFC 3986 as cited by component designators"@en ;
     cit:citedEdition "Uniform Resource Identifier (URI): Generic Syntax, The Internet Society, January 2005" ;
     cit:modeledBy <https://hiltonroscoe.com/ns/gufo/uri#> ;
-    rdfs:comment "The bibliographic entry is Uniform Resource Identifier (URI): Generic Syntax, The Internet Society, January 2005. The URI ontology names that same document, edition, and date as RFC 3986, STD 66, January 2005. The strings below are the bibliographic entry for both properties so the edition match is one string. No owner axiom of uri:URI is false. The spine imports that ontology. No second URI class is declared."@en .
+    rdfs:comment "The bibliographic entry is Uniform Resource Identifier (URI): Generic Syntax, The Internet Society, January 2005. The URI ontology names that same document, edition, and date as RFC 3986, STD 66, January 2005. The strings below are the bibliographic entry for both properties so the edition match is one string. The URI repertoire axiom, that a URI is limited to US-ASCII, is false of a non-canonical schema designator and of a non-canonical absolute designator. It holds of xsdref:CanonicalSchemaComponentDesignator, which subclasses uri:URI directly. The spine imports that ontology. No second URI class is declared."@en .
 
 <https://hiltonroscoe.com/ns/gufo/uri#> cit:modeledEdition "Uniform Resource Identifier (URI): Generic Syntax, The Internet Society, January 2005" .
 
@@ -68,7 +70,7 @@ xsdref:citedIri a markup:ReferencedPublication ;
     rdfs:label "RFC 3987 as cited by component designators"@en ;
     cit:citedEdition "Internationalized Resource Identifiers (IRIs), The Internet Society, January 2005" ;
     cit:modeledBy <https://hiltonroscoe.com/ns/gufo/iri#> ;
-    rdfs:comment "The bibliographic entry is that RFC of January 2005, the same document the IRI ontology models as RFC 3987, January 2005. The canonical designator is a URI after the mapping, not an IRI class. T4. Not imported. No IRI class is declared. The character mapping is not an OWL function. There is no markup:alignsWith to an IRI class."@en .
+    rdfs:comment "The bibliographic entry is Internationalized Resource Identifiers (IRIs), The Internet Society, January 2005. The IRI ontology spine names RFC 3987, January 2005. The cited edition string is not exactly RFC 3987, January 2005, so this ontology does not import it. Production 4 is an IRI reference. xsdref:SchemaDesignator and xsdref:AbsoluteSchemaComponentDesignator use markup:alignsWith toward iri:IRI. The false uri:URI repertoire axiom is an rdfs:comment on those alignment triples. No IRI class is declared. The character mapping is not an OWL function."@en .
 
 <https://hiltonroscoe.com/ns/gufo/iri#> cit:modeledEdition "Internationalized Resource Identifiers (IRIs), The Internet Society, January 2005" .
 

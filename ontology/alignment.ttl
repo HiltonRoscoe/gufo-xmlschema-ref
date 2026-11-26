@@ -1,5 +1,7 @@
 @prefix xsdref: <https://hiltonroscoe.com/ns/gufo/xsdref#> .
 @prefix xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#> .
+@prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+@prefix iri: <https://hiltonroscoe.com/ns/gufo/iri#> .
 @prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -13,19 +15,52 @@
 # xsdstr:SchemaComponent is an abstract individual, and xsdstr:ElementDeclaration
 # is a gufo:Type, and a type is not an individual. Section 4.5.1 lists an
 # element declaration as a schema component a path designates.
-# No datatype class is aligned. A designator is not a datatype. This owner
-# axiom is false of a simple type a path designates: a datatype that classifies
-# values is a gufo:Type and is not an abstract individual.
+# Cited datatypes edition is the Working Draft of 20 June 2008.
+# Modeled edition is the Recommendation of 5 April 2012.
+# This module does not import https://hiltonroscoe.com/ns/gufo/xsddt#.
+# Section 4.5.1 designates the simple type definition.
+# xsdref:DesignatedSimpleTypeDefinition aligns with xsddt:SimpleTypeDefinition.
+# That class is not a superclass. The edition difference is on the alignment triple.
+# Cited IRI edition string: Internationalized Resource Identifiers (IRIs),
+# The Internet Society, January 2005. The IRI ontology spine names
+# RFC 3987, January 2005. The cited string is not exactly that, so this
+# module does not import https://hiltonroscoe.com/ns/gufo/iri#.
+# Production 4 is an IRI reference. SchemaDesignator and
+# AbsoluteSchemaComponentDesignator align with iri:IRI.
+# This owner axiom of uri:URI is false of those classes: a URI is limited
+# to the US-ASCII repertoire. iri:IriBeyondUsAscii is disjoint with uri:URI
+# for that reason. The false axiom is an rdfs:comment on each alignment triple.
+# markup:alignsWith is not redeclared.
 
 <https://hiltonroscoe.com/ns/gufo/xsdref#alignment> a owl:Ontology ;
     owl:imports <https://hiltonroscoe.com/ns/gufo/xsdref#> ;
     dc:title "XSD component designator alignment"@en ;
-    rdfs:comment "Designated component aligns with xsdstr:SchemaComponent and is not a subclass of it. The structures class is not declared here. The structures ontology is not imported. The false owner axiom is that an element declaration is a type and a type is not an individual, while a path designates an element declaration as a schema component. xsdref:DesignatedComponent is disjoint with gufo:Type."@en .
+    rdfs:comment "Designated component aligns with xsdstr:SchemaComponent and is not a subclass of it. The designated simple type definition aligns with xsddt:SimpleTypeDefinition and is not a subclass of it. A schema designator and an absolute designator align with iri:IRI and are not subclasses of uri:URI. Those ontologies are not imported. The false owner axioms are rdfs:comments on the alignment triples."@en .
 
 xsdref:DesignatedComponent markup:alignsWith xsdstr:SchemaComponent .
+[] a owl:Axiom ;
+    owl:annotatedSource xsdref:DesignatedComponent ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xsdstr:SchemaComponent ;
+    rdfs:comment "This owner axiom is false of an element declaration a path designates: xsdstr:SchemaComponent is an abstract individual, and xsdstr:ElementDeclaration is a gufo:Type, and a type is not an individual. Section 4.5.1 lists an element declaration as a schema component. Not a subclass. The structures ontology is not imported."@en .
 
-# xsdstr:SchemaComponent is not declared in this ontology, so it is not a
-# disjoint class here. The axiom that can be stated is on xsdref:DesignatedComponent:
-# it is not a gufo:Type. The owner axiom that is false of an element declaration
-# a path designates is that xsdstr:ElementDeclaration is a gufo:Type and a type
-# is not an individual.
+xsdref:DesignatedSimpleTypeDefinition markup:alignsWith xsddt:SimpleTypeDefinition .
+[] a owl:Axiom ;
+    owl:annotatedSource xsdref:DesignatedSimpleTypeDefinition ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xsddt:SimpleTypeDefinition ;
+    rdfs:comment "Section 4.5.1 designates the simple type definition. The cited edition is the Working Draft of 20 June 2008. The modeled edition is the Recommendation of 5 April 2012. The datatypes ontology is not imported. xsddt:SimpleTypeDefinition is not a superclass."@en .
+
+xsdref:SchemaDesignator markup:alignsWith iri:IRI .
+[] a owl:Axiom ;
+    owl:annotatedSource xsdref:SchemaDesignator ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget iri:IRI ;
+    rdfs:comment "This owner axiom of uri:URI is false of this class: a URI is limited to the US-ASCII repertoire. iri:IriBeyondUsAscii is disjoint with uri:URI for that reason. Production 4 is an IRI reference, so the alignment target is iri:IRI. Not a subclass of uri:URI. The IRI ontology is not imported."@en .
+
+xsdref:AbsoluteSchemaComponentDesignator markup:alignsWith iri:IRI .
+[] a owl:Axiom ;
+    owl:annotatedSource xsdref:AbsoluteSchemaComponentDesignator ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget iri:IRI ;
+    rdfs:comment "This owner axiom of uri:URI is false of this class: a URI is limited to the US-ASCII repertoire. iri:IriBeyondUsAscii is disjoint with uri:URI for that reason. The schema designator it contains is the IRI reference of production 4, and the absolute form may contain a character outside that repertoire. The alignment target is iri:IRI. Not a subclass of uri:URI. The IRI ontology is not imported."@en .

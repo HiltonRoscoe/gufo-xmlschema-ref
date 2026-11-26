@@ -243,7 +243,7 @@ xsdref:Coverage-4-5 a cov:ClauseCoverage ;
 xsdref:Coverage-4-5-1 a cov:ClauseCoverage ;
     cov:clauseNumber "4.5.1" ;
     cov:status "encoded" ;
-    cov:addressedBy xsdref:ComponentKindName .
+    cov:addressedBy xsdref:ComponentKindName , xsdref:DesignatedSimpleTypeDefinition .
 
 xsdref:Coverage-4-5-2 a cov:ClauseCoverage ;
     cov:clauseNumber "4.5.2" ;
@@ -373,7 +373,7 @@ xsdref:Coverage-prod-3 a cov:ClauseCoverage ;
 xsdref:Coverage-prod-4 a cov:ClauseCoverage ;
     cov:clauseNumber "prod-4" ;
     cov:status "encoded" ;
-    cov:addressedBy uri:URI .
+    cov:addressedBy xsdref:SchemaDesignator .
 
 xsdref:Coverage-prod-5 a cov:ClauseCoverage ;
     cov:clauseNumber "prod-5" ;

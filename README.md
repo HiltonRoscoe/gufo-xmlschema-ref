@@ -25,7 +25,7 @@ ontology/foundational.ttl      Spine. Imports gUFO, markup, the URI ontology, an
 ontology/foundational-abox.ttl Spine examples. Empty of domain individuals
 ontology/designators.ttl       Designators, paths, steps, and conformance
 ontology/designators-abox.ttl  Purchase-order example
-ontology/alignment.ttl         alignsWith the structures schema component, without importing it
+ontology/alignment.ttl         alignsWith the schema component, the simple type definition, and the IRI, without importing those ontologies
 ontology/citations.ttl         Citation record. Not a reasoned module
 ontology/clauses.ttl           leaf manifest
 ontology/coverage.ttl          one Coverage- entry per leaf

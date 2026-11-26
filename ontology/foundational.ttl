@@ -24,10 +24,10 @@
 # Datatypes, World Wide Web Consortium, 20 June 2008". Modeled edition
 # "W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes, W3C
 # Recommendation 5 April 2012" at https://hiltonroscoe.com/ns/gufo/xsddt#.
-# T2. Not imported. This owner axiom is false of a simple type a path
-# designates: a datatype that classifies values is a gufo:Type and is not an
-# abstract individual. xsddt:SimpleTypeDefinition is not subclassed and not
-# redeclared.
+# T2. Not imported. Section 4.5.1 designates the simple type definition.
+# xsdref:DesignatedSimpleTypeDefinition aligns with xsddt:SimpleTypeDefinition.
+# That class is not a superclass and is not redeclared. The edition difference
+# is an rdfs:comment on the alignment triple.
 #
 # XPointer Framework and the xmlns() scheme, both 25 March 2003, are the
 # modeled edition of https://hiltonroscoe.com/ns/gufo/xptr#. No owner axiom of
@@ -37,10 +37,18 @@
 # xmlns() pointer part.
 #
 # RFC 3986, January 2005, is the modeled edition of
-# https://hiltonroscoe.com/ns/gufo/uri#. No owner axiom of uri:URI is false.
+# https://hiltonroscoe.com/ns/gufo/uri#. The URI repertoire axiom is false of
+# a non-canonical designator: a URI is limited to US-ASCII.
+# xsdref:SchemaDesignator and xsdref:AbsoluteSchemaComponentDesignator do not
+# subclass uri:URI. xsdref:CanonicalSchemaComponentDesignator does, directly.
 # This spine imports that ontology and does not declare a second URI class.
 #
-# RFC 3987 and the LEIRI Note are citations. The canonical result is a URI.
+# RFC 3987 is cited as Internationalized Resource Identifiers (IRIs),
+# The Internet Society, January 2005. The IRI ontology spine names
+# RFC 3987, January 2005. The cited string is not exactly that, so this
+# spine does not import https://hiltonroscoe.com/ns/gufo/iri#.
+# Production 4 is an IRI reference. The schema designator and the absolute
+# designator align with iri:IRI. The canonical result is a URI.
 # The character mapping is not an OWL function. No IRI class is declared.
 # Section 4.3.2 names an infoset property and no dated edition. The infoset
 # ontology is not imported. No information item is declared.
@@ -64,7 +72,17 @@
         xsdstr:SchemaComponent is an abstract individual, and
         xsdstr:ElementDeclaration is a gufo:Type, and a type is not an individual.
         No schema component class is redeclared.
-        No owner axiom of uri:URI or of xptr:Scheme is false.
+        Section 4.5.1 designates the simple type definition. The cited
+        datatypes edition is the Working Draft of 20 June 2008. The modeled
+        edition is the Recommendation of 5 April 2012. That ontology is not
+        imported. xsddt:SimpleTypeDefinition is not a superclass.
+        The URI repertoire axiom is false of a non-canonical designator:
+        a URI is limited to US-ASCII. SchemaDesignator and
+        AbsoluteSchemaComponentDesignator do not subclass uri:URI.
+        CanonicalSchemaComponentDesignator subclasses uri:URI directly.
+        No owner axiom of xptr:Scheme is false.
+        The cited IRI edition string is not exactly RFC 3987, January 2005,
+        so https://hiltonroscoe.com/ns/gufo/iri# is not imported.
         Do not paste specification text.
         xsdref:specQuote is declared for local fidelity checks and must stay unused.
         Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.

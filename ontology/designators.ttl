@@ -20,14 +20,19 @@
 # element declaration in the same inventory as particles.
 # XSD 1.1 datatypes, cited Working Draft 20 June 2008, is not the modeled
 # Recommendation of 5 April 2012. This module does not import
-# https://hiltonroscoe.com/ns/gufo/xsddt#. This owner axiom is false of a
-# simple type a path designates: a datatype that classifies values is a
-# gufo:Type and is not an abstract individual. xsddt:SimpleTypeDefinition
-# and xsddt:Datatype are not subclassed and not redeclared.
-# No owner axiom of uri:URI, xptr:Scheme, xptr:PointerPart,
-# xptr:SchemeBasedPointer, or xptr:XmlnsPointerPart is false.
-# RFC 3987 is the mapping source. The canonical result is a URI. No IRI class.
-# The character mapping is not an OWL function.
+# https://hiltonroscoe.com/ns/gufo/xsddt#. Section 4.5.1 designates the
+# simple type definition. xsdref:DesignatedSimpleTypeDefinition aligns with
+# xsddt:SimpleTypeDefinition. That class is not a superclass and is not
+# redeclared. The edition difference is an rdfs:comment on the alignment triple.
+# No owner axiom of xptr:Scheme, xptr:PointerPart, xptr:SchemeBasedPointer,
+# or xptr:XmlnsPointerPart is false.
+# The URI repertoire axiom is false of a schema designator and of an absolute
+# schema component designator: a URI is limited to US-ASCII. Those two classes
+# are not subclasses of uri:URI. They align with iri:IRI. The canonical
+# designator is a URI after the mapping in section 3.2, so it subclasses
+# uri:URI directly. The cited IRI edition string is not exactly
+# RFC 3987, January 2005, so this module does not import the IRI ontology.
+# No IRI class is declared. The character mapping is not an OWL function.
 # Section 4.3.2 names an infoset property and no dated edition. No information item.
 
 <https://hiltonroscoe.com/ns/gufo/xsdref#designators> a owl:Ontology ;
@@ -66,32 +71,40 @@ xsdref:ComponentDesignatorLanguage a owl:Class , gufo:AbstractIndividualType ;
 xsdref:ComponentDesignatorLanguage owl:disjointWith xsdref:SchemaComponentDesignator .
 
 # ---------------------------------------------------------------------------
-# Designators. uri:URI and the XPointer pointer are narrowed.
-# No owner axiom of uri:URI or of xptr:SchemeBasedPointer is false.
+# Designators. The canonical form narrows uri:URI. The XPointer pointer is
+# narrowed. The URI repertoire axiom is false of a non-canonical designator.
+# No owner axiom of xptr:SchemeBasedPointer is false.
 # ---------------------------------------------------------------------------
 
 xsdref:SchemaComponentDesignator a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf gufo:AbstractIndividual ;
     rdfs:label "schema component designator"@en ;
     skos:definition "A designator of one schema component. It is either absolute or relative. The text allows more than one way to join the schema URI and the pointer, and that choice is not a further class."@en ;
-    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a URI by itself: only the absolute form and the schema designator are URIs. Not a schema component."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a URI. The canonical absolute form is a URI. Not a schema component."@en ;
     cov:clauseNumber "3" , "prod-1" .
 xsdref:SchemaDesignator a owl:Class , gufo:AbstractIndividualType ;
-    rdfs:subClassOf uri:URI  ,
+    rdfs:subClassOf gufo:AbstractIndividual ,
     [
         a owl:Restriction ;
         owl:onProperty xsdref:hasRelativeDesignator ;
         owl:maxCardinality "0"^^xsd:nonNegativeInteger
     ] ;
     rdfs:label "schema designator"@en ;
-    skos:definition "A URI that identifies a schema and has no fragment. No owner axiom of uri:URI is false of this class."@en ;
-    rdfs:comment "Abstract individual, then AbstractIndividualType, under uri:URI. This module does not declare a second URI class. A schema designator has no relative designator."@en ;
-    cov:clauseNumber "2.1" , "3" , "prod-3" .
+    skos:definition "An identifier of one schema, with no fragment. Production 4 is an IRI reference. A character outside the US-ASCII repertoire may occur, so this class is not a URI."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a subclass of uri:URI. This owner axiom of uri:URI is false of this class: a URI is limited to the US-ASCII repertoire. Alignment with iri:IRI is ontology/alignment.ttl. This module does not declare a second URI class. A schema designator has no relative designator."@en ;
+    cov:clauseNumber "2.1" , "3" , "prod-3" , "prod-4" .
 xsdref:SchemaDesignator owl:disjointWith xsdref:AbsoluteSchemaComponentDesignator .
+
+xsdref:SchemaDesignatorBeyondUsAscii a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsdref:SchemaDesignator ;
+    owl:disjointWith uri:URI ;
+    rdfs:label "schema designator beyond US-ASCII"@en ;
+    skos:definition "A schema designator whose character sequence contains a character outside the US-ASCII repertoire. A URI does not contain such a character."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The URI repertoire axiom is false of this class. Disjoint with uri:URI. Not a second URI class."@en ;
+    cov:clauseNumber "3" , "prod-4" .
 
 xsdref:AbsoluteSchemaComponentDesignator a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf xsdref:SchemaComponentDesignator ,
-            uri:URI  ,
     [
         a owl:Restriction ;
         owl:onProperty xsdref:hasSchemaDesignator ;
@@ -105,11 +118,12 @@ xsdref:AbsoluteSchemaComponentDesignator a owl:Class , gufo:AbstractIndividualTy
         owl:onClass xsdref:RelativeSchemaComponentDesignator
     ] ;
     rdfs:label "absolute schema component designator"@en ;
-    skos:definition "A URI reference formed from one schema designator, a fragment separator, and one relative designator. No owner axiom of uri:URI is false of this class."@en ;
-    rdfs:comment "Abstract individual, then AbstractIndividualType, under uri:URI. Not the schema designator and not the relative designator."@en ;
+    skos:definition "An absolute designator formed from one schema designator, a fragment separator, and one relative designator. A character outside the US-ASCII repertoire may occur, so this class is not a URI."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a subclass of uri:URI. This owner axiom of uri:URI is false of this class: a URI is limited to the US-ASCII repertoire. Alignment with iri:IRI is ontology/alignment.ttl. Not the schema designator and not the relative designator."@en ;
     cov:clauseNumber "3" , "prod-2" .
 xsdref:CanonicalSchemaComponentDesignator a owl:Class , gufo:AbstractIndividualType ;
-    rdfs:subClassOf xsdref:AbsoluteSchemaComponentDesignator  ,
+    rdfs:subClassOf xsdref:AbsoluteSchemaComponentDesignator ,
+            uri:URI ,
     [
         a owl:Restriction ;
         owl:onProperty xsdref:hasCanonicalPath ;
@@ -117,9 +131,16 @@ xsdref:CanonicalSchemaComponentDesignator a owl:Class , gufo:AbstractIndividualT
         owl:onClass xsdref:CanonicalSchemaComponentPath
     ] ;
     rdfs:label "canonical schema component designator"@en ;
-    skos:definition "An absolute designator whose path has been reduced to canonical syntax. The LEIRI, IRI, and URI character mapping that produces it is not an OWL function."@en ;
-    rdfs:comment "Abstract individual, then AbstractIndividualType. The result is a URI. No IRI class is declared."@en ;
+    skos:definition "An absolute designator that section 3.2 maps to a URI, and whose path uses canonical syntax. The character mapping that produces it is not an OWL function."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, under uri:URI. The URI repertoire axiom holds of this canonical form, so the subclass of uri:URI is stated on this class and is not inherited from the absolute designator. No IRI class is declared."@en ;
     cov:clauseNumber "2.1" , "3.2" .
+xsdref:AbsoluteSchemaComponentDesignatorBeyondUsAscii a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsdref:AbsoluteSchemaComponentDesignator ;
+    owl:disjointWith uri:URI ;
+    rdfs:label "absolute designator beyond US-ASCII"@en ;
+    skos:definition "An absolute schema component designator whose character sequence contains a character outside the US-ASCII repertoire. A URI does not contain such a character."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The URI repertoire axiom is false of this class. Disjoint with uri:URI. Not a subclass of the canonical designator."@en ;
+    cov:clauseNumber "3" , "prod-2" .
 xsdref:RelativeSchemaComponentDesignator a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf xsdref:SchemaComponentDesignator ,
             xptr:SchemeBasedPointer  ,
@@ -501,7 +522,7 @@ xsdref:DesignatedComponent a owl:Class , gufo:AbstractIndividualType ;
     ] ;
     rdfs:label "designated component"@en ;
     skos:definition "A schema component a path designates. Element declarations, simple type definitions, particles, and the schema itself are the same kind of designatum here. The kind is a name, not a schema-component class."@en ;
-    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a gufo:Type. Not a subclass of xsdstr:SchemaComponent. This owner axiom is false of an element declaration a path designates: xsdstr:SchemaComponent is an abstract individual, and xsdstr:ElementDeclaration is a gufo:Type, and a type is not an individual. Alignment is ontology/alignment.ttl."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a gufo:Type. Not a subclass of xsdstr:SchemaComponent. This owner axiom is false of an element declaration a path designates: xsdstr:SchemaComponent is an abstract individual, and xsdstr:ElementDeclaration is a gufo:Type, and a type is not an individual. A simple type a path designates is xsdref:DesignatedSimpleTypeDefinition. Alignment is ontology/alignment.ttl."@en ;
     cov:clauseNumber "1" , "4.5.1" .
 
 # A path designates an element declaration as a component individual.
@@ -509,6 +530,21 @@ xsdref:DesignatedComponent a owl:Class , gufo:AbstractIndividualType ;
 # That owner axiom is false of the designatum, and the structures class is not
 # declared here, so the disjointness that OWL 2 DL can state is with gufo:Type.
 xsdref:DesignatedComponent owl:disjointWith gufo:Type .
+
+# Section 4.5.1 designates the simple type definition. The cited datatypes
+# edition is the Working Draft of 20 June 2008. The modeled edition is the
+# Recommendation of 5 April 2012. Not a superclass. Not redeclared.
+xsdref:DesignatedSimpleTypeDefinition a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsdref:DesignatedComponent ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:hasKind ;
+        owl:hasValue xsdref:simpleTypeDefinitionKind
+    ] ;
+    rdfs:label "designated simple type definition"@en ;
+    skos:definition "A schema component a path designates whose kind name is simple-type-definition. It is the simple type definition."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a subclass of xsddt:SimpleTypeDefinition. The cited edition is the Working Draft of 20 June 2008 and the modeled edition is the Recommendation of 5 April 2012. Alignment is ontology/alignment.ttl."@en ;
+    cov:clauseNumber "4.5.1" .
 xsdref:ComponentKindName a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf gufo:AbstractIndividual  ,
     [
