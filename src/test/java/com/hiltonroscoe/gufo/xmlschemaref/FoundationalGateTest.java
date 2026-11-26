@@ -94,6 +94,7 @@ class FoundationalGateTest {
                 "imports-gufo",
                 "imports-markup",
                 "imports-uri",
+                "imports-iri",
                 "imports-xpointer",
                 "absolute-designator-is-uri",
                 "relative-designator-is-scheme-based-pointer",
@@ -106,12 +107,14 @@ class FoundationalGateTest {
 
         Path markup = sibling("gufo-markup", "ontology/foundational.ttl");
         Path uri = sibling("gufo-rfc3986-uri", "ontology/foundational.ttl");
+        Path iri = sibling("gufo-rfc3987-iri", "ontology/foundational.ttl");
         Path xptrSpine = sibling("gufo-xpointer", "ontology/foundational.ttl");
         Path xptrPointer = sibling("gufo-xpointer", "ontology/pointer.ttl");
         var support = List.of(
                 new SupportOntology(Bundled.GUFO_IRI, Bundled.gufoOntology()),
                 new SupportOntology(MARKUP, markup),
                 new SupportOntology("https://hiltonroscoe.com/ns/gufo/uri#", uri),
+                new SupportOntology("https://hiltonroscoe.com/ns/gufo/iri#", iri),
                 new SupportOntology("https://hiltonroscoe.com/ns/gufo/xptr#", xptrSpine),
                 new SupportOntology("https://hiltonroscoe.com/ns/gufo/xptr#pointer", xptrPointer));
         var references = ReferenceAudit.check(NS, audited, support);

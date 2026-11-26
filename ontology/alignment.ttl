@@ -21,21 +21,25 @@
 # Section 4.5.1 designates the simple type definition.
 # xsdref:DesignatedSimpleTypeDefinition aligns with xsddt:SimpleTypeDefinition.
 # That class is not a superclass. The edition difference is on the alignment triple.
-# Cited IRI edition string: Internationalized Resource Identifiers (IRIs),
-# The Internet Society, January 2005. The IRI ontology spine names
-# RFC 3987, January 2005. The cited string is not exactly that, so this
-# module does not import https://hiltonroscoe.com/ns/gufo/iri#.
-# Production 4 is an IRI reference. SchemaDesignator and
-# AbsoluteSchemaComponentDesignator align with iri:IRI.
+# Cited IRI edition and modeled edition are the same document and the same
+# date: Internationalized Resource Identifiers (IRIs), The Internet Society,
+# January 2005, which the IRI ontology names RFC 3987, January 2005.
+# The spine imports https://hiltonroscoe.com/ns/gufo/iri#. This module
+# imports the spine and does not declare iri:IRI or markup:alignsWith.
+# Production 4 is an IRI reference that admits a relative reference.
+# iri:IRI matches the IRI grammar, which requires a scheme, so
+# SchemaDesignator and AbsoluteSchemaComponentDesignator are not subclasses
+# of iri:IRI. They use markup:alignsWith. That sentence is the rdfs:comment
+# on each alignment triple.
 # This owner axiom of uri:URI is false of those classes: a URI is limited
 # to the US-ASCII repertoire. iri:IriBeyondUsAscii is disjoint with uri:URI
-# for that reason. The false axiom is an rdfs:comment on each alignment triple.
-# markup:alignsWith is not redeclared.
+# for that reason. That false axiom stays an rdfs:comment on each alignment
+# triple.
 
 <https://hiltonroscoe.com/ns/gufo/xsdref#alignment> a owl:Ontology ;
     owl:imports <https://hiltonroscoe.com/ns/gufo/xsdref#> ;
     dc:title "XSD component designator alignment"@en ;
-    rdfs:comment "Designated component aligns with xsdstr:SchemaComponent and is not a subclass of it. The designated simple type definition aligns with xsddt:SimpleTypeDefinition and is not a subclass of it. A schema designator and an absolute designator align with iri:IRI and are not subclasses of uri:URI. Those ontologies are not imported. The false owner axioms are rdfs:comments on the alignment triples."@en .
+    rdfs:comment "Designated component aligns with xsdstr:SchemaComponent and is not a subclass of it. The designated simple type definition aligns with xsddt:SimpleTypeDefinition and is not a subclass of it. A schema designator and an absolute designator align with iri:IRI and are not subclasses of it, and are not subclasses of uri:URI. The structures ontology and the datatypes ontology are not imported. The spine imports the IRI ontology. The false owner axioms are rdfs:comments on the alignment triples."@en .
 
 xsdref:DesignatedComponent markup:alignsWith xsdstr:SchemaComponent .
 [] a owl:Axiom ;
@@ -56,11 +60,11 @@ xsdref:SchemaDesignator markup:alignsWith iri:IRI .
     owl:annotatedSource xsdref:SchemaDesignator ;
     owl:annotatedProperty markup:alignsWith ;
     owl:annotatedTarget iri:IRI ;
-    rdfs:comment "This owner axiom of uri:URI is false of this class: a URI is limited to the US-ASCII repertoire. iri:IriBeyondUsAscii is disjoint with uri:URI for that reason. Production 4 is an IRI reference, so the alignment target is iri:IRI. Not a subclass of uri:URI. The IRI ontology is not imported."@en .
+    rdfs:comment "This owner axiom of uri:URI is false of this class: a URI is limited to the US-ASCII repertoire. iri:IriBeyondUsAscii is disjoint with uri:URI for that reason. Production 4 is an IRI reference, so the alignment target is iri:IRI. Not a subclass of uri:URI. iri:IRI matches the IRI grammar, which requires a scheme, and this production admits a relative reference."@en .
 
 xsdref:AbsoluteSchemaComponentDesignator markup:alignsWith iri:IRI .
 [] a owl:Axiom ;
     owl:annotatedSource xsdref:AbsoluteSchemaComponentDesignator ;
     owl:annotatedProperty markup:alignsWith ;
     owl:annotatedTarget iri:IRI ;
-    rdfs:comment "This owner axiom of uri:URI is false of this class: a URI is limited to the US-ASCII repertoire. iri:IriBeyondUsAscii is disjoint with uri:URI for that reason. The schema designator it contains is the IRI reference of production 4, and the absolute form may contain a character outside that repertoire. The alignment target is iri:IRI. Not a subclass of uri:URI. The IRI ontology is not imported."@en .
+    rdfs:comment "This owner axiom of uri:URI is false of this class: a URI is limited to the US-ASCII repertoire. iri:IriBeyondUsAscii is disjoint with uri:URI for that reason. The schema designator it contains is the IRI reference of production 4, and the absolute form may contain a character outside that repertoire. The alignment target is iri:IRI. Not a subclass of uri:URI. iri:IRI matches the IRI grammar, which requires a scheme, and this production admits a relative reference."@en .

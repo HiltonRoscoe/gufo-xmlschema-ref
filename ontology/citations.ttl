@@ -15,11 +15,11 @@
         Bibliographic entries of the Candidate Recommendation of 19 January 2010.
         Structures and datatypes are earlier or later editions than the ontologies
         that model the Recommendations of 5 April 2012, so those ontologies are
-        not imported. URI and XPointer are the same documents and dates, so the
-        spine imports them. The cited IRI edition string is not exactly
-        RFC 3987, January 2005, so the IRI ontology is not imported.
-        Schema and absolute designators align with iri:IRI. The canonical
-        designator is a URI.
+        not imported. URI, IRI, and XPointer are the same documents and dates,
+        so the spine imports them. Production 4 is an IRI reference that admits
+        a relative reference. iri:IRI matches the IRI grammar, which requires a
+        scheme, so schema and absolute designators align with iri:IRI and are
+        not subclasses of it. The canonical designator is a URI.
     """@en .
 
 xsdref:citedXsd11Structures a markup:ReferencedPublication ;
@@ -70,7 +70,7 @@ xsdref:citedIri a markup:ReferencedPublication ;
     rdfs:label "RFC 3987 as cited by component designators"@en ;
     cit:citedEdition "Internationalized Resource Identifiers (IRIs), The Internet Society, January 2005" ;
     cit:modeledBy <https://hiltonroscoe.com/ns/gufo/iri#> ;
-    rdfs:comment "The bibliographic entry is Internationalized Resource Identifiers (IRIs), The Internet Society, January 2005. The IRI ontology spine names RFC 3987, January 2005. The cited edition string is not exactly RFC 3987, January 2005, so this ontology does not import it. Production 4 is an IRI reference. xsdref:SchemaDesignator and xsdref:AbsoluteSchemaComponentDesignator use markup:alignsWith toward iri:IRI. The false uri:URI repertoire axiom is an rdfs:comment on those alignment triples. No IRI class is declared. The character mapping is not an OWL function."@en .
+    rdfs:comment "The bibliographic entry is Internationalized Resource Identifiers (IRIs), The Internet Society, January 2005. The IRI ontology names that same document, edition, and date as RFC 3987, January 2005. The strings below are the bibliographic entry for both properties so the edition match is one string. The spine imports that ontology. Production 4 is an IRI reference that admits a relative reference. iri:IRI matches the IRI grammar, which requires a scheme, so xsdref:SchemaDesignator and xsdref:AbsoluteSchemaComponentDesignator are not subclasses of iri:IRI. They use markup:alignsWith. The false uri:URI repertoire axiom, that a URI is limited to US-ASCII, is an rdfs:comment on those alignment triples. No IRI class is declared. The character mapping is not an OWL function. xsdref:CanonicalSchemaComponentDesignator subclasses uri:URI, and the imported ontology already states uri:URI rdfs:subClassOf iri:IRI, so that superclass is not restated on the canonical class."@en .
 
 <https://hiltonroscoe.com/ns/gufo/iri#> cit:modeledEdition "Internationalized Resource Identifiers (IRIs), The Internet Society, January 2005" .
 

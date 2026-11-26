@@ -12,7 +12,7 @@ The tracked edition is W3C XML Schema Definition Language (XSD): Component Desig
 .\ci\gate.ps1
 ```
 
-The gate is the OWL 2 DL profile, HermiT consistency and coherence, gUFO SHACL, the competency catalog, and a coverage entry for every leaf. `cq/foundational-cq.ttl` is the question list. A negative is an inconsistency probe or an asserted `owl:disjointWith`. A phase passes only when all of them pass. Sibling checkouts `../gufo-markup`, `../gufo-rfc3986-uri`, and `../gufo-xpointer` supply the markup, URI, and XPointer imports.
+The gate is the OWL 2 DL profile, HermiT consistency and coherence, gUFO SHACL, the competency catalog, and a coverage entry for every leaf. `cq/foundational-cq.ttl` is the question list. A negative is an inconsistency probe or an asserted `owl:disjointWith`. A phase passes only when all of them pass. Sibling checkouts `../gufo-markup`, `../gufo-rfc3986-uri`, `../gufo-rfc3987-iri`, and `../gufo-xpointer` supply the markup, URI, IRI, and XPointer imports.
 
 Definitions in the Turtle are original wording. `xsdref:specQuote` is declared and unused.
 
@@ -21,11 +21,11 @@ When the gate fails, use `skills/ontology-inconsistency-triage/`. Fix a modeling
 
 ```
 references/                    pinned edition (PDF files are gitignored)
-ontology/foundational.ttl      Spine. Imports gUFO, markup, the URI ontology, and the XPointer pointer module. No domain class
+ontology/foundational.ttl      Spine. Imports gUFO, markup, the URI ontology, the IRI ontology, and the XPointer pointer module. No domain class
 ontology/foundational-abox.ttl Spine examples. Empty of domain individuals
 ontology/designators.ttl       Designators, paths, steps, and conformance
 ontology/designators-abox.ttl  Purchase-order example
-ontology/alignment.ttl         alignsWith the schema component, the simple type definition, and the IRI, without importing those ontologies
+ontology/alignment.ttl         alignsWith the schema component and the simple type definition without importing those ontologies, and aligns with iri:IRI, which the spine imports
 ontology/citations.ttl         Citation record. Not a reasoned module
 ontology/clauses.ttl           leaf manifest
 ontology/coverage.ttl          one Coverage- entry per leaf

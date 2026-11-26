@@ -44,12 +44,16 @@
 # This spine imports that ontology and does not declare a second URI class.
 #
 # RFC 3987 is cited as Internationalized Resource Identifiers (IRIs),
-# The Internet Society, January 2005. The IRI ontology spine names
-# RFC 3987, January 2005. The cited string is not exactly that, so this
-# spine does not import https://hiltonroscoe.com/ns/gufo/iri#.
-# Production 4 is an IRI reference. The schema designator and the absolute
-# designator align with iri:IRI. The canonical result is a URI.
-# The character mapping is not an OWL function. No IRI class is declared.
+# The Internet Society, January 2005. The IRI ontology names that same
+# document, edition, and date as RFC 3987, January 2005. This spine imports
+# https://hiltonroscoe.com/ns/gufo/iri#. Production 4 is an IRI reference
+# that admits a relative reference. iri:IRI matches the IRI grammar, which
+# requires a scheme, so xsdref:SchemaDesignator and
+# xsdref:AbsoluteSchemaComponentDesignator are not subclasses of iri:IRI.
+# They align with iri:IRI. The imported ontology already states
+# uri:URI rdfs:subClassOf iri:IRI, so the canonical class does not restate
+# that superclass. The canonical result is a URI. The character mapping is
+# not an OWL function. No IRI class is declared.
 # Section 4.3.2 names an infoset property and no dated edition. The infoset
 # ontology is not imported. No information item is declared.
 
@@ -57,12 +61,13 @@
     owl:imports <http://purl.org/nemo/gufo#> ,
             <https://hiltonroscoe.com/ns/gufo/markup#> ,
             <https://hiltonroscoe.com/ns/gufo/uri#> ,
+            <https://hiltonroscoe.com/ns/gufo/iri#> ,
             <https://hiltonroscoe.com/ns/gufo/xptr#pointer> ;
     dc:title "gUFO-XSD Component Designators spine"@en ;
     rdfs:comment """
         Spine of W3C XML Schema Definition Language (XSD): Component Designators,
         W3C Candidate Recommendation 19 January 2010.
-        Imports gUFO, markup, the URI ontology, and the XPointer pointer module.
+        Imports gUFO, markup, the URI ontology, the IRI ontology, and the XPointer pointer module.
         No domain class is declared in this file.
         Does not import https://hiltonroscoe.com/ns/gufo/xsdstr# or
         https://hiltonroscoe.com/ns/gufo/xsddt#.
@@ -81,8 +86,15 @@
         AbsoluteSchemaComponentDesignator do not subclass uri:URI.
         CanonicalSchemaComponentDesignator subclasses uri:URI directly.
         No owner axiom of xptr:Scheme is false.
-        The cited IRI edition string is not exactly RFC 3987, January 2005,
-        so https://hiltonroscoe.com/ns/gufo/iri# is not imported.
+        RFC 3987 is the same document and the same date as
+        Internationalized Resource Identifiers (IRIs), The Internet Society,
+        January 2005. This spine imports https://hiltonroscoe.com/ns/gufo/iri#.
+        Production 4 is an IRI reference that admits a relative reference.
+        iri:IRI matches the IRI grammar, which requires a scheme, so
+        SchemaDesignator and AbsoluteSchemaComponentDesignator are not
+        subclasses of iri:IRI. They align with iri:IRI. The imported ontology
+        already states that uri:URI is a subclass of iri:IRI, so the canonical
+        class does not restate that superclass.
         Do not paste specification text.
         xsdref:specQuote is declared for local fidelity checks and must stay unused.
         Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.

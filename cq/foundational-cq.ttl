@@ -42,6 +42,16 @@ xsdref:cq-imports-uri a cq:Question ;
         ASK { <https://hiltonroscoe.com/ns/gufo/xsdref#> owl:imports <https://hiltonroscoe.com/ns/gufo/uri#> }
         """ .
 
+xsdref:cq-imports-iri a cq:Question ;
+    cq:id "imports-iri" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xsdref#> owl:imports <https://hiltonroscoe.com/ns/gufo/iri#> }
+        """ .
+
 xsdref:cq-imports-xpointer a cq:Question ;
     cq:id "imports-xpointer" ;
     cq:polarity "positive" ;
@@ -76,6 +86,9 @@ xsdref:cq-canonical-subclass-uri a cq:Question ;
         ASK { xsdref:CanonicalSchemaComponentDesignator rdfs:subClassOf uri:URI }
         """ .
 
+# Production 4 is an IRI reference that admits a relative reference.
+# iri:IRI matches the IRI grammar, which requires a scheme.
+# The relation asserted for both classes is markup:alignsWith.
 xsdref:cq-schema-aligns-iri a cq:Question ;
     cq:id "schema-designator-aligns-with-iri" ;
     cq:polarity "positive" ;
