@@ -1,0 +1,31 @@
+@prefix xsdref: <https://hiltonroscoe.com/ns/gufo/xsdref#> .
+@prefix xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# T2. Cited structures edition is the Working Draft of 20 June 2008.
+# Modeled edition is the Recommendation of 5 April 2012.
+# This module does not import https://hiltonroscoe.com/ns/gufo/xsdstr#.
+# xsdstr:SchemaComponent is not declared here and is not a superclass.
+# This owner axiom is false of an element declaration a path designates:
+# xsdstr:SchemaComponent is an abstract individual, and xsdstr:ElementDeclaration
+# is a gufo:Type, and a type is not an individual. Section 4.5.1 lists an
+# element declaration as a schema component a path designates.
+# No datatype class is aligned. A designator is not a datatype. This owner
+# axiom is false of a simple type a path designates: a datatype that classifies
+# values is a gufo:Type and is not an abstract individual.
+
+<https://hiltonroscoe.com/ns/gufo/xsdref#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xsdref#> ;
+    dc:title "XSD component designator alignment"@en ;
+    rdfs:comment "Designated component aligns with xsdstr:SchemaComponent and is not a subclass of it. The structures class is not declared here. The structures ontology is not imported. The false owner axiom is that an element declaration is a type and a type is not an individual, while a path designates an element declaration as a schema component. xsdref:DesignatedComponent is disjoint with gufo:Type."@en .
+
+xsdref:DesignatedComponent markup:alignsWith xsdstr:SchemaComponent .
+
+# xsdstr:SchemaComponent is not declared in this ontology, so it is not a
+# disjoint class here. The axiom that can be stated is on xsdref:DesignatedComponent:
+# it is not a gufo:Type. The owner axiom that is false of an element declaration
+# a path designates is that xsdstr:ElementDeclaration is a gufo:Type and a type
+# is not an individual.

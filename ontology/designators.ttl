@@ -1,0 +1,1020 @@
+@prefix xsdref: <https://hiltonroscoe.com/ns/gufo/xsdref#> .
+@prefix xptr: <https://hiltonroscoe.com/ns/gufo/xptr#> .
+@prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Edition rows, before any class. The clause map is docs/clause-map.md.
+# XSD 1.1 structures, cited Working Draft 20 June 2008, is not the modeled
+# Recommendation of 5 April 2012. This module does not import
+# https://hiltonroscoe.com/ns/gufo/xsdstr# and does not redeclare a schema component.
+# This owner axiom is false of an element declaration a path designates:
+# xsdstr:SchemaComponent is an abstract individual, and xsdstr:ElementDeclaration
+# is a gufo:Type, and a type is not an individual. Section 4.5.1 lists an
+# element declaration in the same inventory as particles.
+# XSD 1.1 datatypes, cited Working Draft 20 June 2008, is not the modeled
+# Recommendation of 5 April 2012. This module does not import
+# https://hiltonroscoe.com/ns/gufo/xsddt#. This owner axiom is false of a
+# simple type a path designates: a datatype that classifies values is a
+# gufo:Type and is not an abstract individual. xsddt:SimpleTypeDefinition
+# and xsddt:Datatype are not subclassed and not redeclared.
+# No owner axiom of uri:URI, xptr:Scheme, xptr:PointerPart,
+# xptr:SchemeBasedPointer, or xptr:XmlnsPointerPart is false.
+# RFC 3987 is the mapping source. The canonical result is a URI. No IRI class.
+# The character mapping is not an OWL function.
+# Section 4.3.2 names an infoset property and no dated edition. No information item.
+
+<https://hiltonroscoe.com/ns/gufo/xsdref#designators> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xsdref#> ;
+    dc:title "XSD component designators"@en ;
+    rdfs:comment "Designators, paths, steps, and conformance for the Candidate Recommendation of 19 January 2010. Definitions are original wording. This module does not import the structures ontology or the datatypes ontology."@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# Publication and language
+# ---------------------------------------------------------------------------
+
+# A Candidate Recommendation has not been issued as a W3C Recommendation.
+# markup:Recommendation says issued as a W3C Recommendation, so that class is
+# not the superclass.
+xsdref:CandidateRecommendationPublication a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf markup:NormativePublication ;
+    rdfs:label "candidate recommendation publication"@en ;
+    skos:definition "A normative publication issued as a W3C Candidate Recommendation. It is not a W3C Recommendation."@en ;
+    rdfs:comment "Object, then SubKind, under markup:NormativePublication. Disjoint with markup:Recommendation. The tracked edition is the Candidate Recommendation of 19 January 2010."@en ;
+    cov:clauseNumber "status" .
+xsdref:CandidateRecommendationPublication owl:disjointWith markup:Recommendation ,
+        markup:InternationalStandard ,
+        markup:TechnicalCorrigendum ,
+        markup:Erratum .
+
+xsdref:ComponentDesignatorLanguage a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ,
+            gufo:AbstractIndividual ;
+    rdfs:label "component designator language"@en ;
+    skos:definition "The rule-set of schema component designators and schema component paths."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The publication that states the rules is an object. The language is not a designator."@en ;
+    cov:clauseNumber "abstract" , "1" , "2.2" .
+xsdref:ComponentDesignatorLanguage owl:disjointWith xsdref:SchemaComponentDesignator .
+
+# ---------------------------------------------------------------------------
+# Designators. uri:URI and the XPointer pointer are narrowed.
+# No owner axiom of uri:URI or of xptr:SchemeBasedPointer is false.
+# ---------------------------------------------------------------------------
+
+xsdref:SchemaComponentDesignator a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "schema component designator"@en ;
+    skos:definition "A designator of one schema component. It is either absolute or relative. The text allows more than one way to join the schema URI and the pointer, and that choice is not a further class."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a URI by itself: only the absolute form and the schema designator are URIs. Not a schema component."@en ;
+    cov:clauseNumber "3" , "prod-1" .
+xsdref:SchemaDesignator a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uri:URI  ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:hasRelativeDesignator ;
+        owl:maxCardinality "0"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:label "schema designator"@en ;
+    skos:definition "A URI that identifies a schema and has no fragment. No owner axiom of uri:URI is false of this class."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, under uri:URI. This module does not declare a second URI class. A schema designator has no relative designator."@en ;
+    cov:clauseNumber "2.1" , "3" , "prod-3" .
+xsdref:SchemaDesignator owl:disjointWith xsdref:AbsoluteSchemaComponentDesignator .
+
+xsdref:AbsoluteSchemaComponentDesignator a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsdref:SchemaComponentDesignator ,
+            uri:URI  ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:hasSchemaDesignator ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xsdref:SchemaDesignator
+    ] ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:hasRelativeDesignator ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xsdref:RelativeSchemaComponentDesignator
+    ] ;
+    rdfs:label "absolute schema component designator"@en ;
+    skos:definition "A URI reference formed from one schema designator, a fragment separator, and one relative designator. No owner axiom of uri:URI is false of this class."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, under uri:URI. Not the schema designator and not the relative designator."@en ;
+    cov:clauseNumber "3" , "prod-2" .
+xsdref:CanonicalSchemaComponentDesignator a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsdref:AbsoluteSchemaComponentDesignator  ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:hasCanonicalPath ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xsdref:CanonicalSchemaComponentPath
+    ] ;
+    rdfs:label "canonical schema component designator"@en ;
+    skos:definition "An absolute designator whose path has been reduced to canonical syntax. The LEIRI, IRI, and URI character mapping that produces it is not an OWL function."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The result is a URI. No IRI class is declared."@en ;
+    cov:clauseNumber "2.1" , "3.2" .
+xsdref:RelativeSchemaComponentDesignator a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsdref:SchemaComponentDesignator ,
+            xptr:SchemeBasedPointer  ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xptr:hasPointerPart ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xsdref:XscdPointerPart
+    ] ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xptr:hasPointerPart ;
+        owl:allValuesFrom [ a owl:Class ; owl:unionOf ( xptr:XmlnsPointerPart xsdref:XscdPointerPart ) ]
+    ] ;
+    rdfs:label "relative schema component designator"@en ;
+    skos:definition "An XPointer scheme-based pointer whose scheme data is a schema component path, with zero or more xmlns() parts before the xscd() part. No owner axiom of xptr:SchemeBasedPointer is false of this class."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, under xptr:SchemeBasedPointer. xptr:XmlnsPointerPart is reused and not redeclared. The relative designator is not a URI."@en ;
+    cov:clauseNumber "3" , "3.1" , "4.3.2" , "prod-5" .
+xsdref:RelativeSchemaComponentDesignator owl:disjointWith uri:URI ,
+        xsdref:AbsoluteSchemaComponentDesignator ,
+        xsdref:SchemaDesignator .
+
+# Repeated from the pointer module so an element() part cannot satisfy the xscd() value restriction.
+# The owner axiom is not false. The element() class is not redeclared as a designator.
+xptr:ElementPointerPart owl:disjointWith xptr:XmlnsPointerPart , xsdref:XscdPointerPart .
+
+xsdref:XscdScheme a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xptr:Scheme  ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xptr:localPart ;
+        owl:hasValue "xscd"
+    ] ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xptr:hasSchemeName ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xptr:UnqualifiedSchemeName
+    ] ;
+    rdfs:label "xscd() scheme"@en ;
+    skos:definition "The pointer scheme whose local name is xscd. Its data is a schema component path. No owner axiom of xptr:Scheme is false of this class. The reservation of unqualified names for W3C Recommendations is a sentence of the Framework, not an OWL restriction on xptr:Scheme."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, under xptr:Scheme. Not the element() scheme and not the xmlns() scheme."@en ;
+    cov:clauseNumber "3.1" , "5.2" , "prod-7" .
+xsdref:XscdScheme owl:disjointWith xptr:ElementScheme , xptr:XmlnsScheme .
+
+xsdref:XscdPointerPart a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xptr:PointerPart  ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xptr:hasScheme ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xsdref:XscdScheme
+    ] ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xptr:hasSchemeData ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xsdref:SchemaComponentPath
+    ] ;
+    rdfs:label "xscd() pointer part"@en ;
+    skos:definition "A pointer part whose scheme is xscd() and whose scheme data is one schema component path. No owner axiom of xptr:PointerPart is false of this class."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, under xptr:PointerPart. Not an element() part and not an xmlns() part."@en ;
+    cov:clauseNumber "3.1" , "prod-7" .
+xsdref:XscdPointerPart owl:disjointWith xptr:ElementPointerPart , xptr:XmlnsPointerPart .
+
+# ---------------------------------------------------------------------------
+# Paths, steps, axes, name tests
+# ---------------------------------------------------------------------------
+
+xsdref:SchemaComponentPath a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xptr:SchemeData ,
+            gufo:AbstractIndividual  ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:hasStep ;
+        owl:allValuesFrom xsdref:Step
+    ] ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:selects ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xsdref:DesignatedComponent
+    ] ;
+    rdfs:label "schema component path"@en ;
+    skos:definition "A complete path of steps from a source component to one designated component. The walk through the component graph is not an OWL function, and that graph is not imported."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, under xptr:SchemeData. A path is not a designator and not element() or xmlns() scheme data."@en ;
+    cov:clauseNumber "4" , "prod-8" , "prod-10" .
+xsdref:SchemaComponentPath owl:disjointWith xptr:ElementSchemeData ,
+        xptr:XmlnsSchemeData ,
+        xsdref:SchemaComponentDesignator .
+
+xsdref:CanonicalSchemaComponentPath a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsdref:SchemaComponentPath  ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:hasStep ;
+        owl:allValuesFrom xsdref:CanonicalStep
+    ] ;
+    rdfs:label "canonical schema component path"@en ;
+    skos:definition "A complete path whose steps use canonical syntax: no abbreviation, no wildcard, and a prefix of p when a prefix is written. component and currentComponent are not used. Forbidding particle and attributeUse except as the last step is an order constraint OWL 2 DL does not state, so those two axes remain canonical axes."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The character mapping into this path is not an OWL function."@en ;
+    cov:clauseNumber "4.6.1" .
+xsdref:RootSchemaPath a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsdref:CanonicalSchemaComponentPath  ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:hasStep ;
+        owl:maxCardinality "0"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:label "root schema path"@en ;
+    skos:definition "The canonical path consisting of the single step separator that selects the schema component."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. It has no step individual. The schema component it selects is the component whose kind name is schema."@en ;
+    cov:clauseNumber "prod-9" .
+xsdref:IncompleteSchemaComponentPath a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual  ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:selects ;
+        owl:maxCardinality "0"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:label "incomplete schema component path"@en ;
+    skos:definition "A path whose source component is supplied by the host rather than by the path itself. It is not a complete path."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Disjoint with a complete path. It designates nothing on its own."@en ;
+    cov:clauseNumber "4.3.1" .
+xsdref:IncompleteSchemaComponentPath owl:disjointWith xsdref:SchemaComponentPath .
+
+xsdref:Step a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual  ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:hasAxis ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xsdref:Axis
+    ] ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:hasPredicate ;
+        owl:maxCardinality "1"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:label "step"@en ;
+    skos:definition "One axis, an optional name test, and an optional positional predicate in a schema component path."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. A step is not an axis. The elided-component axis has no step syntax, so it is not a step."@en ;
+    cov:clauseNumber "4.3" , "prod-10" , "prod-13" .
+xsdref:NamedStep a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsdref:Step  ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:hasNameTest ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xsdref:NameTest
+    ] ;
+    rdfs:label "named step"@en ;
+    skos:definition "A step that carries one name test."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "prod-13" , "prod-20" .
+xsdref:AbbreviatedStep a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsdref:Step ;
+    rdfs:label "abbreviated step"@en ;
+    skos:definition "A step written with the short form for an attribute, an element, a type, or the current component."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Canonical syntax forbids abbreviated steps."@en ;
+    cov:clauseNumber "prod-14" .
+xsdref:CanonicalStep a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsdref:NamedStep  ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:hasAxis ;
+        owl:allValuesFrom xsdref:CanonicalAxis
+    ] ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:hasNameTest ;
+        owl:allValuesFrom [ a owl:Class ; owl:unionOf ( xsdref:AnonymousNameTest xsdref:CanonicalQNameNameTest ) ]
+    ] ;
+    rdfs:label "canonical step"@en ;
+    skos:definition "A step in canonical syntax. Its axis is a canonical axis. Its name test is a QName, with prefix p if a prefix is written, or the anonymous token. It is not a wildcard and not an abbreviated step."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The last-step restriction on particle and attributeUse is not an OWL function."@en ;
+    cov:clauseNumber "4.6.1" , "prod-13" .
+xsdref:CanonicalStep owl:disjointWith xsdref:AbbreviatedStep .
+
+xsdref:AbbrevAttributeStep a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsdref:AbbreviatedStep ,
+            xsdref:NamedStep  ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:hasAxis ;
+        owl:hasValue xsdref:schemaAttributeAxis
+    ] ;
+    rdfs:label "abbrevAttributeStep"@en ;
+    skos:definition "The abbreviated step whose axis is schemaAttribute."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a canonical step."@en ;
+    cov:clauseNumber "prod-15" .
+xsdref:AbbrevElementStep a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsdref:AbbreviatedStep ,
+            xsdref:NamedStep  ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:hasAxis ;
+        owl:hasValue xsdref:schemaElementAxis
+    ] ;
+    rdfs:label "abbrevElementStep"@en ;
+    skos:definition "The abbreviated step whose axis is schemaElement."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a canonical step."@en ;
+    cov:clauseNumber "prod-16" .
+xsdref:AbbrevTypeStep a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsdref:AbbreviatedStep ,
+            xsdref:NamedStep  ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:hasAxis ;
+        owl:hasValue xsdref:typeAxis
+    ] ;
+    rdfs:label "abbrevTypeStep"@en ;
+    skos:definition "The abbreviated step whose axis is type."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a canonical step."@en ;
+    cov:clauseNumber "prod-17" .
+xsdref:AbbrevCurrentComponentStep a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsdref:AbbreviatedStep  ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:hasAxis ;
+        owl:hasValue xsdref:currentComponentAxis
+    ] ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:hasNameTest ;
+        owl:maxCardinality "0"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:label "abbreviated current-component step"@en ;
+    skos:definition "The abbreviated step whose axis is currentComponent and which has no name test."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a named step."@en ;
+    cov:clauseNumber "prod-18" .
+xsdref:AbbrevCurrentComponentStep owl:disjointWith xsdref:NamedStep .
+
+xsdref:Axis a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "axis"@en ;
+    skos:definition "A token that selects one direction of navigation in a step. A built-in axis name is in no namespace. An axis is not a powertype of steps."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Related to a step by xsdref:hasAxis. Not a classifying class, so it does not use gufo:categorizes."@en ;
+    cov:clauseNumber "4.4" , "4.2.1" , "prod-19" .
+xsdref:BuiltInAxis a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsdref:Axis  ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:axisNamespace ;
+        owl:maxCardinality "0"^^xsd:nonNegativeInteger
+    ] ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( xsdref:currentComponentAxis xsdref:annotationAxis xsdref:schemaAttributeAxis xsdref:schemaElementAxis xsdref:typeAxis xsdref:attributeGroupAxis xsdref:groupAxis xsdref:identityConstraintAxis xsdref:assertionAxis xsdref:alternativeAxis xsdref:notationAxis xsdref:modelAxis xsdref:anyAttributeAxis xsdref:anyAxis xsdref:facetAxis xsdref:scopeAxis xsdref:contextAxis xsdref:substitutionGroupAxis xsdref:baseTypeAxis xsdref:itemTypeAxis xsdref:memberTypeAxis xsdref:primitiveTypeAxis xsdref:keyAxis xsdref:attributeUseAxis xsdref:particleAxis xsdref:componentAxis ) ] ;
+    rdfs:label "built-in axis"@en ;
+    skos:definition "One of the twenty-six axes defined by this Candidate Recommendation. Its name is in no namespace."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The closed list is the equivalent oneOf."@en ;
+    cov:clauseNumber "4.2.1" , "4.4" , "B" .
+xsdref:CanonicalAxis a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsdref:BuiltInAxis ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( xsdref:annotationAxis xsdref:schemaAttributeAxis xsdref:schemaElementAxis xsdref:typeAxis xsdref:attributeGroupAxis xsdref:groupAxis xsdref:identityConstraintAxis xsdref:assertionAxis xsdref:alternativeAxis xsdref:notationAxis xsdref:modelAxis xsdref:anyAttributeAxis xsdref:anyAxis xsdref:facetAxis xsdref:scopeAxis xsdref:contextAxis xsdref:substitutionGroupAxis xsdref:baseTypeAxis xsdref:itemTypeAxis xsdref:memberTypeAxis xsdref:primitiveTypeAxis xsdref:keyAxis xsdref:attributeUseAxis xsdref:particleAxis ) ] ;
+    rdfs:label "canonical axis"@en ;
+    skos:definition "A built-in axis that canonical syntax allows. currentComponent and component are excluded. particle and attributeUse stay in this list because their last-step-only rule is not an OWL function."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "4.6.1" .
+xsdref:ExtensionAxis a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsdref:Axis ;
+    rdfs:label "extension axis"@en ;
+    skos:definition "An axis a host specification adds, named by a QName. This Candidate Recommendation defines none of them."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Disjoint with a built-in axis."@en ;
+    cov:clauseNumber "5.3" , "prod-23" .
+xsdref:ExtensionAxis owl:disjointWith xsdref:BuiltInAxis .
+
+xsdref:ImplicitAxis a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual  ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:axisNamespace ;
+        owl:maxCardinality "0"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:label "implicit axis"@en ;
+    skos:definition "The elided-component axis. It has no step syntax, so it is not an axis a step can carry."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Disjoint with xsdref:Axis."@en ;
+    cov:clauseNumber "4.4.27" .
+xsdref:ImplicitAxis owl:disjointWith xsdref:Axis .
+
+xsdref:StepSeparator a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "step separator"@en ;
+    skos:definition "The token that separates steps in a path."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "prod-11" .
+xsdref:ComponentAxisSeparator a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "component-axis separator"@en ;
+    skos:definition "The token written between an axis and its name test."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "prod-12" .
+xsdref:NameTest a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "name test"@en ;
+    skos:definition "A test a step applies to a component name: a QName, a wildcard, or the anonymous token."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a namespace binding. No namespace ontology is imported."@en ;
+    cov:clauseNumber "prod-20" .
+xsdref:QNameNameTest a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsdref:NameTest  ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:localName ;
+        owl:someValuesFrom xsd:string
+    ] ;
+    rdfs:label "QName name test"@en ;
+    skos:definition "A name test with one local name and an optional prefix."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "prod-20" .
+xsdref:CanonicalQNameNameTest a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsdref:QNameNameTest ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xsdref:prefixName ;
+        owl:allValuesFrom [ a rdfs:Datatype ; owl:oneOf ( "p"^^xsd:string ) ]
+    ] ;
+    rdfs:label "canonical QName name test"@en ;
+    skos:definition "A QName name test whose prefix, if it has one, is p."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "4.6.1" .
+xsdref:WildcardNameTest a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsdref:NameTest  ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:localName ;
+        owl:maxCardinality "0"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:label "wildcard name test"@en ;
+    skos:definition "The name test that matches any name. Canonical syntax forbids it."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "prod-21" .
+xsdref:AnonymousNameTest a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsdref:NameTest  ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:localName ;
+        owl:maxCardinality "0"^^xsd:nonNegativeInteger
+    ] ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:prefixName ;
+        owl:maxCardinality "0"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:label "anonymous name test"@en ;
+    skos:definition "The name test written as the token 0, for a component that has no expanded name."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "4.6.1" , "prod-20" .
+xsdref:WildcardNameTest owl:disjointWith xsdref:QNameNameTest , xsdref:AnonymousNameTest .
+xsdref:AnonymousNameTest owl:disjointWith xsdref:QNameNameTest .
+
+xsdref:PositionalPredicate a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual  ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:predicateIndex ;
+        owl:someValuesFrom xsd:positiveInteger
+    ] ;
+    rdfs:label "positional predicate"@en ;
+    skos:definition "A positive integer in square brackets that picks one component among those a step reaches."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The integer is the index. The ordering of the reached components is not an OWL function."@en ;
+    cov:clauseNumber "prod-24" .
+xsdref:ExtensionAccessor a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "extension accessor"@en ;
+    skos:definition "An accessor a host specification adds, invoked by a QName and parentheses. This Candidate Recommendation defines none of them."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "5.3" , "prod-22" .
+
+# ---------------------------------------------------------------------------
+# What a path designates. Not a schema component class.
+# ---------------------------------------------------------------------------
+
+xsdref:DesignatedComponent a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual  ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:hasKind ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xsdref:ComponentKindName
+    ] ;
+    rdfs:label "designated component"@en ;
+    skos:definition "A schema component a path designates. Element declarations, simple type definitions, particles, and the schema itself are the same kind of designatum here. The kind is a name, not a schema-component class."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a gufo:Type. Not a subclass of xsdstr:SchemaComponent. This owner axiom is false of an element declaration a path designates: xsdstr:SchemaComponent is an abstract individual, and xsdstr:ElementDeclaration is a gufo:Type, and a type is not an individual. Alignment is ontology/alignment.ttl."@en ;
+    cov:clauseNumber "1" , "4.5.1" .
+
+# A path designates an element declaration as a component individual.
+# The structures ontology instead types an element declaration as a gufo:Type.
+# That owner axiom is false of the designatum, and the structures class is not
+# declared here, so the disjointness that OWL 2 DL can state is with gufo:Type.
+xsdref:DesignatedComponent owl:disjointWith gufo:Type .
+xsdref:ComponentKindName a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual  ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:kindNamespace ;
+        owl:hasValue "http://www.w3.org/2009/xmlschema-ref"
+    ] ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( xsdref:attributeDeclarationKind xsdref:elementDeclarationKind xsdref:complexTypeDefinitionKind xsdref:attributeUseKind xsdref:attributeGroupDefinitionKind xsdref:modelGroupDefinitionKind xsdref:modelGroupKind xsdref:particleKind xsdref:wildcardKind xsdref:identityConstraintDefinitionKind xsdref:typeAlternativeKind xsdref:assertionKind xsdref:notationDeclarationKind xsdref:annotationKind xsdref:schemaKind xsdref:simpleTypeDefinitionKind xsdref:facetKind ) ] ;
+    rdfs:label "component-kind name"@en ;
+    skos:definition "An expanded name in the namespace http://www.w3.org/2009/xmlschema-ref that names the kind of a designated component. The name is not the schema component and not a datatype."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The closed list is the equivalent oneOf. facet covers both constraining facets and fundamental facets."@en ;
+    cov:clauseNumber "4.2.1" , "4.5.1" .
+xsdref:DefaultArc a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "default arc"@en ;
+    skos:definition "A named direction the path traversal uses when the text describes the component graph. The traversal is not an OWL function, and the graph is not imported."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "4.1" .
+xsdref:Accessor a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "accessor"@en ;
+    skos:definition "A named operation the text defines over the component graph. The order of its results is not an OWL function."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The accessor names are individuals. The total order is recorded on clause 4.5."@en ;
+    cov:clauseNumber "4.5" .
+
+# ---------------------------------------------------------------------------
+# Equality. Not a relator: a designator is not an endurant.
+# ---------------------------------------------------------------------------
+
+xsdref:DesignatorEquality a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual  ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:equates ;
+        owl:qualifiedCardinality "2"^^xsd:nonNegativeInteger ;
+        owl:onClass xsdref:SchemaComponentDesignator
+    ] ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:equates ;
+        owl:allValuesFrom xsdref:SchemaComponentDesignator
+    ] ;
+    rdfs:label "designator equality"@en ;
+    skos:definition "The fact that two schema component designators have the same canonical form. A relator mediates endurants, and a designator is an abstract individual, so this fact is not a relator."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. xsdref:equates relates it to the two designators."@en ;
+    cov:clauseNumber "3.3" .
+xsdref:PathEquality a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual  ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:equates ;
+        owl:qualifiedCardinality "2"^^xsd:nonNegativeInteger ;
+        owl:onClass xsdref:SchemaComponentPath
+    ] ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:equates ;
+        owl:allValuesFrom xsdref:SchemaComponentPath
+    ] ;
+    rdfs:label "path equality"@en ;
+    skos:definition "The fact that two paths have the same number of steps and equal steps in order. The correspondence of positions is not an OWL function. Path equality is not component identity. A path is not an endurant, so this fact is not a relator."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "4.7" .
+xsdref:DesignatorEquality owl:disjointWith xsdref:PathEquality .
+
+# ---------------------------------------------------------------------------
+# Conformance
+# ---------------------------------------------------------------------------
+
+xsdref:XscdProcessor a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Object  ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:supportsScheme ;
+        owl:hasValue xsdref:xscdScheme
+    ] ;
+    rdfs:label "xscd processor"@en ;
+    skos:definition "A processor that supports the xscd() scheme. Identifying a component is a run of the processor, not the processor."@en ;
+    rdfs:comment "Object, then Kind. No finer gUFO class applies: a processor is not a functional complex, a collection, or a quantity."@en ;
+    cov:clauseNumber "5.2" .
+xsdref:XscdProcessor owl:disjointWith xsdref:PathInterpretation .
+
+xsdref:PathInterpretation a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event  ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:interprets ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xsdref:SchemaComponentDesignator
+    ] ;
+    rdfs:label "path interpretation"@en ;
+    skos:definition "An event in which a processor identifies the schema component designated by one designator."@en ;
+    rdfs:comment "Event, then EventType. The processor is the object that is not this event."@en ;
+    cov:clauseNumber "4.3" , "5.2" .
+xsdref:DesignatorConformance a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ,
+            gufo:AbstractIndividual ;
+    rdfs:label "designator conformance"@en ;
+    skos:definition "The rule that a processor supporting xscd() identifies schema components as this Candidate Recommendation defines."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, under markup:Constraint. The rule is not the processor and not the run."@en ;
+    cov:clauseNumber "5.2" .
+xsdref:HostPathSpecification a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ,
+            gufo:AbstractIndividual  ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:hasObligation ;
+        owl:hasValue xsdref:obligationTargetSchema
+    ] ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:hasObligation ;
+        owl:hasValue xsdref:obligationNamespaceBinding
+    ] ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:hasObligation ;
+        owl:hasValue xsdref:obligationCanonicalOnly
+    ] ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:hasObligation ;
+        owl:hasValue xsdref:obligationCompleteOnly
+    ] ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:hasObligation ;
+        owl:hasValue xsdref:obligationInitialSource
+    ] ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:hasObligation ;
+        owl:hasValue xsdref:obligationExtensionAxes
+    ] ,
+    [
+        a owl:Restriction ;
+        owl:onProperty xsdref:hasObligation ;
+        owl:hasValue xsdref:obligationExtensionAccessors
+    ] ;
+    rdfs:label "host path specification"@en ;
+    skos:definition "The rule a host specification meets by stating the seven path obligations."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, under markup:Constraint."@en ;
+    cov:clauseNumber "5.1" .
+xsdref:PathHostObligation a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "path host obligation"@en ;
+    skos:definition "One fact a host specification states about how it uses schema component paths."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "5.1" .
+
+# ---------------------------------------------------------------------------
+# Properties
+# ---------------------------------------------------------------------------
+
+xsdref:hasSchemaDesignator a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "hasSchemaDesignator"@en ;
+    skos:definition "Relates an absolute designator to its one schema designator."@en ;
+    rdfs:domain xsdref:AbsoluteSchemaComponentDesignator ;
+    rdfs:range xsdref:SchemaDesignator  .
+xsdref:hasRelativeDesignator a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "hasRelativeDesignator"@en ;
+    skos:definition "Relates an absolute designator to its one relative designator."@en ;
+    rdfs:domain xsdref:AbsoluteSchemaComponentDesignator ;
+    rdfs:range xsdref:RelativeSchemaComponentDesignator  .
+xsdref:hasCanonicalPath a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "hasCanonicalPath"@en ;
+    skos:definition "Relates a canonical designator to its one canonical path."@en ;
+    rdfs:domain xsdref:CanonicalSchemaComponentDesignator ;
+    rdfs:range xsdref:CanonicalSchemaComponentPath  .
+xsdref:hasStep a owl:ObjectProperty ;
+    rdfs:label "hasStep"@en ;
+    skos:definition "Relates a path to a step it contains."@en ;
+    rdfs:domain xsdref:SchemaComponentPath ;
+    rdfs:range xsdref:Step  .
+xsdref:hasAxis a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "hasAxis"@en ;
+    skos:definition "Relates a step to its one axis. An axis is a token of the step, not a powertype."@en ;
+    rdfs:domain xsdref:Step ;
+    rdfs:range xsdref:Axis  .
+xsdref:hasNameTest a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "hasNameTest"@en ;
+    skos:definition "Relates a step to its name test."@en ;
+    rdfs:domain xsdref:Step ;
+    rdfs:range xsdref:NameTest  .
+xsdref:hasPredicate a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "hasPredicate"@en ;
+    skos:definition "Relates a step to its positional predicate."@en ;
+    rdfs:domain xsdref:Step ;
+    rdfs:range xsdref:PositionalPredicate  .
+xsdref:hasExtensionAccessor a owl:ObjectProperty ;
+    rdfs:label "hasExtensionAccessor"@en ;
+    skos:definition "Relates a step to an extension accessor written after it."@en ;
+    rdfs:domain xsdref:Step ;
+    rdfs:range xsdref:ExtensionAccessor  .
+xsdref:selects a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "selects"@en ;
+    skos:definition "Relates a complete path to the one component it designates."@en ;
+    rdfs:domain xsdref:SchemaComponentPath ;
+    rdfs:range xsdref:DesignatedComponent  .
+xsdref:hasKind a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "hasKind"@en ;
+    skos:definition "Relates a designated component to its component-kind name."@en ;
+    rdfs:domain xsdref:DesignatedComponent ;
+    rdfs:range xsdref:ComponentKindName  .
+xsdref:hasObligation a owl:ObjectProperty ;
+    rdfs:label "hasObligation"@en ;
+    skos:definition "Relates a host path specification to an obligation it states."@en ;
+    rdfs:domain xsdref:HostPathSpecification ;
+    rdfs:range xsdref:PathHostObligation  .
+xsdref:supportsScheme a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "supportsScheme"@en ;
+    skos:definition "Relates an xscd processor to the xscd() scheme it supports."@en ;
+    rdfs:domain xsdref:XscdProcessor ;
+    rdfs:range xptr:Scheme  .
+xsdref:interprets a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "interprets"@en ;
+    skos:definition "Relates a path interpretation to the designator it identifies a component for."@en ;
+    rdfs:domain xsdref:PathInterpretation ;
+    rdfs:range xsdref:SchemaComponentDesignator  .
+xsdref:equates a owl:ObjectProperty ;
+    rdfs:label "equates"@en ;
+    skos:definition "Relates a designator equality to a designator, or a path equality to a path."@en  .
+xsdref:kindLocalName a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "kindLocalName"@en ;
+    skos:definition "The local name of a component-kind expanded name."@en ;
+    rdfs:domain xsdref:ComponentKindName ;
+    rdfs:range xsd:string  .
+xsdref:kindNamespace a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "kindNamespace"@en ;
+    skos:definition "The namespace name of a component-kind expanded name."@en ;
+    rdfs:domain xsdref:ComponentKindName ;
+    rdfs:range xsd:string  .
+xsdref:axisLocalName a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "axisLocalName"@en ;
+    skos:definition "The local name of an axis. A built-in axis has no namespace name."@en ;
+    rdfs:range xsd:string  .
+xsdref:axisNamespace a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "axisNamespace"@en ;
+    skos:definition "The namespace name of an extension axis. A built-in axis has none."@en ;
+    rdfs:range xsd:string  .
+xsdref:localName a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "localName"@en ;
+    skos:definition "The local name of a QName name test."@en ;
+    rdfs:domain xsdref:QNameNameTest ;
+    rdfs:range xsd:string  .
+xsdref:prefixName a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "prefixName"@en ;
+    skos:definition "The prefix of a QName name test. Canonical syntax uses p when a prefix is written."@en ;
+    rdfs:domain xsdref:QNameNameTest ;
+    rdfs:range xsd:string  .
+xsdref:predicateIndex a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "predicateIndex"@en ;
+    skos:definition "The positive integer a positional predicate carries."@en ;
+    rdfs:domain xsdref:PositionalPredicate ;
+    rdfs:range xsd:positiveInteger  .
+xsdref:arcLabel a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "arcLabel"@en ;
+    skos:definition "The label of a default arc."@en ;
+    rdfs:domain xsdref:DefaultArc ;
+    rdfs:range xsd:string  .
+xsdref:accessorName a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "accessorName"@en ;
+    skos:definition "The name of an accessor."@en ;
+    rdfs:domain xsdref:Accessor ;
+    rdfs:range xsd:string  .
+
+# ---------------------------------------------------------------------------
+# Closed individuals: axes, kind names, arcs, accessors, obligations
+# ---------------------------------------------------------------------------
+
+xsdref:elidedComponentAxis a xsdref:ImplicitAxis ;
+    xsdref:axisLocalName "elided-component" ;
+    rdfs:label "elided-component axis"@en .
+
+xsdref:slashSeparator a xsdref:StepSeparator ;
+    rdfs:label "step separator"@en .
+
+xsdref:doubleSlashSeparator a xsdref:ComponentAxisSeparator ;
+    rdfs:label "component-axis separator"@en .
+
+xsdref:currentComponentAxis a xsdref:BuiltInAxis ;
+    xsdref:axisLocalName "currentComponent" ;
+    rdfs:label "currentComponent axis"@en .
+xsdref:annotationAxis a xsdref:BuiltInAxis ;
+    xsdref:axisLocalName "annotation" ;
+    rdfs:label "annotation axis"@en .
+xsdref:schemaAttributeAxis a xsdref:BuiltInAxis ;
+    xsdref:axisLocalName "schemaAttribute" ;
+    rdfs:label "schemaAttribute axis"@en .
+xsdref:schemaElementAxis a xsdref:BuiltInAxis ;
+    xsdref:axisLocalName "schemaElement" ;
+    rdfs:label "schemaElement axis"@en .
+xsdref:typeAxis a xsdref:BuiltInAxis ;
+    xsdref:axisLocalName "type" ;
+    rdfs:label "type axis"@en .
+xsdref:attributeGroupAxis a xsdref:BuiltInAxis ;
+    xsdref:axisLocalName "attributeGroup" ;
+    rdfs:label "attributeGroup axis"@en .
+xsdref:groupAxis a xsdref:BuiltInAxis ;
+    xsdref:axisLocalName "group" ;
+    rdfs:label "group axis"@en .
+xsdref:identityConstraintAxis a xsdref:BuiltInAxis ;
+    xsdref:axisLocalName "identityConstraint" ;
+    rdfs:label "identityConstraint axis"@en .
+xsdref:assertionAxis a xsdref:BuiltInAxis ;
+    xsdref:axisLocalName "assertion" ;
+    rdfs:label "assertion axis"@en .
+xsdref:alternativeAxis a xsdref:BuiltInAxis ;
+    xsdref:axisLocalName "alternative" ;
+    rdfs:label "alternative axis"@en .
+xsdref:notationAxis a xsdref:BuiltInAxis ;
+    xsdref:axisLocalName "notation" ;
+    rdfs:label "notation axis"@en .
+xsdref:modelAxis a xsdref:BuiltInAxis ;
+    xsdref:axisLocalName "model" ;
+    rdfs:label "model axis"@en .
+xsdref:anyAttributeAxis a xsdref:BuiltInAxis ;
+    xsdref:axisLocalName "anyAttribute" ;
+    rdfs:label "anyAttribute axis"@en .
+xsdref:anyAxis a xsdref:BuiltInAxis ;
+    xsdref:axisLocalName "any" ;
+    rdfs:label "any axis"@en .
+xsdref:facetAxis a xsdref:BuiltInAxis ;
+    xsdref:axisLocalName "facet" ;
+    rdfs:label "facet axis"@en .
+xsdref:scopeAxis a xsdref:BuiltInAxis ;
+    xsdref:axisLocalName "scope" ;
+    rdfs:label "scope axis"@en .
+xsdref:contextAxis a xsdref:BuiltInAxis ;
+    xsdref:axisLocalName "context" ;
+    rdfs:label "context axis"@en .
+xsdref:substitutionGroupAxis a xsdref:BuiltInAxis ;
+    xsdref:axisLocalName "substitutionGroup" ;
+    rdfs:label "substitutionGroup axis"@en .
+xsdref:baseTypeAxis a xsdref:BuiltInAxis ;
+    xsdref:axisLocalName "baseType" ;
+    rdfs:label "baseType axis"@en .
+xsdref:itemTypeAxis a xsdref:BuiltInAxis ;
+    xsdref:axisLocalName "itemType" ;
+    rdfs:label "itemType axis"@en .
+xsdref:memberTypeAxis a xsdref:BuiltInAxis ;
+    xsdref:axisLocalName "memberType" ;
+    rdfs:label "memberType axis"@en .
+xsdref:primitiveTypeAxis a xsdref:BuiltInAxis ;
+    xsdref:axisLocalName "primitiveType" ;
+    rdfs:label "primitiveType axis"@en .
+xsdref:keyAxis a xsdref:BuiltInAxis ;
+    xsdref:axisLocalName "key" ;
+    rdfs:label "key axis"@en .
+xsdref:attributeUseAxis a xsdref:BuiltInAxis ;
+    xsdref:axisLocalName "attributeUse" ;
+    rdfs:label "attributeUse axis"@en .
+xsdref:particleAxis a xsdref:BuiltInAxis ;
+    xsdref:axisLocalName "particle" ;
+    rdfs:label "particle axis"@en .
+xsdref:componentAxis a xsdref:BuiltInAxis ;
+    xsdref:axisLocalName "component" ;
+    rdfs:label "component axis"@en .
+xsdref:attributeDeclarationKind a xsdref:ComponentKindName ;
+    xsdref:kindLocalName "attribute-declaration" ;
+    xsdref:kindNamespace "http://www.w3.org/2009/xmlschema-ref" ;
+    rdfs:label "attribute-declaration"@en .
+xsdref:elementDeclarationKind a xsdref:ComponentKindName ;
+    xsdref:kindLocalName "element-declaration" ;
+    xsdref:kindNamespace "http://www.w3.org/2009/xmlschema-ref" ;
+    rdfs:label "element-declaration"@en .
+xsdref:complexTypeDefinitionKind a xsdref:ComponentKindName ;
+    xsdref:kindLocalName "complex-type-definition" ;
+    xsdref:kindNamespace "http://www.w3.org/2009/xmlschema-ref" ;
+    rdfs:label "complex-type-definition"@en .
+xsdref:attributeUseKind a xsdref:ComponentKindName ;
+    xsdref:kindLocalName "attribute-use" ;
+    xsdref:kindNamespace "http://www.w3.org/2009/xmlschema-ref" ;
+    rdfs:label "attribute-use"@en .
+xsdref:attributeGroupDefinitionKind a xsdref:ComponentKindName ;
+    xsdref:kindLocalName "attribute-group-definition" ;
+    xsdref:kindNamespace "http://www.w3.org/2009/xmlschema-ref" ;
+    rdfs:label "attribute-group-definition"@en .
+xsdref:modelGroupDefinitionKind a xsdref:ComponentKindName ;
+    xsdref:kindLocalName "model-group-definition" ;
+    xsdref:kindNamespace "http://www.w3.org/2009/xmlschema-ref" ;
+    rdfs:label "model-group-definition"@en .
+xsdref:modelGroupKind a xsdref:ComponentKindName ;
+    xsdref:kindLocalName "model-group" ;
+    xsdref:kindNamespace "http://www.w3.org/2009/xmlschema-ref" ;
+    rdfs:label "model-group"@en .
+xsdref:particleKind a xsdref:ComponentKindName ;
+    xsdref:kindLocalName "particle" ;
+    xsdref:kindNamespace "http://www.w3.org/2009/xmlschema-ref" ;
+    rdfs:label "particle"@en .
+xsdref:wildcardKind a xsdref:ComponentKindName ;
+    xsdref:kindLocalName "wildcard" ;
+    xsdref:kindNamespace "http://www.w3.org/2009/xmlschema-ref" ;
+    rdfs:label "wildcard"@en .
+xsdref:identityConstraintDefinitionKind a xsdref:ComponentKindName ;
+    xsdref:kindLocalName "identity-constraint-definition" ;
+    xsdref:kindNamespace "http://www.w3.org/2009/xmlschema-ref" ;
+    rdfs:label "identity-constraint-definition"@en .
+xsdref:typeAlternativeKind a xsdref:ComponentKindName ;
+    xsdref:kindLocalName "type-alternative" ;
+    xsdref:kindNamespace "http://www.w3.org/2009/xmlschema-ref" ;
+    rdfs:label "type-alternative"@en .
+xsdref:assertionKind a xsdref:ComponentKindName ;
+    xsdref:kindLocalName "assertion" ;
+    xsdref:kindNamespace "http://www.w3.org/2009/xmlschema-ref" ;
+    rdfs:label "assertion"@en .
+xsdref:notationDeclarationKind a xsdref:ComponentKindName ;
+    xsdref:kindLocalName "notation-declaration" ;
+    xsdref:kindNamespace "http://www.w3.org/2009/xmlschema-ref" ;
+    rdfs:label "notation-declaration"@en .
+xsdref:annotationKind a xsdref:ComponentKindName ;
+    xsdref:kindLocalName "annotation" ;
+    xsdref:kindNamespace "http://www.w3.org/2009/xmlschema-ref" ;
+    rdfs:label "annotation"@en .
+xsdref:schemaKind a xsdref:ComponentKindName ;
+    xsdref:kindLocalName "schema" ;
+    xsdref:kindNamespace "http://www.w3.org/2009/xmlschema-ref" ;
+    rdfs:label "schema"@en .
+xsdref:simpleTypeDefinitionKind a xsdref:ComponentKindName ;
+    xsdref:kindLocalName "simple-type-definition" ;
+    xsdref:kindNamespace "http://www.w3.org/2009/xmlschema-ref" ;
+    rdfs:label "simple-type-definition"@en .
+xsdref:facetKind a xsdref:ComponentKindName ;
+    xsdref:kindLocalName "facet" ;
+    xsdref:kindNamespace "http://www.w3.org/2009/xmlschema-ref" ;
+    rdfs:label "facet"@en .
+xsdref:arcTypeDefinition a xsdref:DefaultArc ;
+    xsdref:arcLabel "type definition" ;
+    rdfs:label "type definition"@en .
+xsdref:arcContentType a xsdref:DefaultArc ;
+    xsdref:arcLabel "content type" ;
+    rdfs:label "content type"@en .
+xsdref:arcParticle a xsdref:DefaultArc ;
+    xsdref:arcLabel "particle" ;
+    rdfs:label "particle"@en .
+xsdref:arcSimpleTypeDefinition a xsdref:DefaultArc ;
+    xsdref:arcLabel "simple type definition" ;
+    rdfs:label "simple type definition"@en .
+xsdref:arcAttributeDeclaration a xsdref:DefaultArc ;
+    xsdref:arcLabel "attribute declaration" ;
+    rdfs:label "attribute declaration"@en .
+xsdref:arcAttributeUses a xsdref:DefaultArc ;
+    xsdref:arcLabel "attribute uses" ;
+    rdfs:label "attribute uses"@en .
+xsdref:arcModelGroup a xsdref:DefaultArc ;
+    xsdref:arcLabel "model group" ;
+    rdfs:label "model group"@en .
+xsdref:arcParticles a xsdref:DefaultArc ;
+    xsdref:arcLabel "particles" ;
+    rdfs:label "particles"@en .
+xsdref:arcTerm a xsdref:DefaultArc ;
+    xsdref:arcLabel "term" ;
+    rdfs:label "term"@en .
+xsdref:arcElementDeclarations a xsdref:DefaultArc ;
+    xsdref:arcLabel "element declarations" ;
+    rdfs:label "element declarations"@en .
+xsdref:arcFacets a xsdref:DefaultArc ;
+    xsdref:arcLabel "facets" ;
+    rdfs:label "facets"@en .
+xsdref:accessorComponentKind a xsdref:Accessor ;
+    xsdref:accessorName "component-kind" ;
+    rdfs:label "component-kind accessor"@en .
+xsdref:accessorComponentName a xsdref:Accessor ;
+    xsdref:accessorName "component-name" ;
+    rdfs:label "component-name accessor"@en .
+xsdref:accessorComponentVariety a xsdref:Accessor ;
+    xsdref:accessorName "component-variety" ;
+    rdfs:label "component-variety accessor"@en .
+xsdref:accessorComponentChildren a xsdref:Accessor ;
+    xsdref:accessorName "component-children" ;
+    rdfs:label "component-children accessor"@en .
+xsdref:accessorComponentLinked a xsdref:Accessor ;
+    xsdref:accessorName "component-linked" ;
+    rdfs:label "component-linked accessor"@en .
+xsdref:accessorTerm a xsdref:Accessor ;
+    xsdref:accessorName "term" ;
+    rdfs:label "term accessor"@en .
+xsdref:accessorComponentScope a xsdref:Accessor ;
+    xsdref:accessorName "component-scope" ;
+    rdfs:label "component-scope accessor"@en .
+xsdref:accessorAssertions a xsdref:Accessor ;
+    xsdref:accessorName "assertions" ;
+    rdfs:label "assertions accessor"@en .
+xsdref:accessorAnnotations a xsdref:Accessor ;
+    xsdref:accessorName "annotations" ;
+    rdfs:label "annotations accessor"@en .
+xsdref:obligationTargetSchema a xsdref:PathHostObligation ;
+    rdfs:label "how the target schema is identified"@en .
+xsdref:obligationNamespaceBinding a xsdref:PathHostObligation ;
+    rdfs:label "how namespace binding applies to paths"@en .
+xsdref:obligationCanonicalOnly a xsdref:PathHostObligation ;
+    rdfs:label "whether only canonical paths are permitted"@en .
+xsdref:obligationCompleteOnly a xsdref:PathHostObligation ;
+    rdfs:label "whether only complete paths are permitted"@en .
+xsdref:obligationInitialSource a xsdref:PathHostObligation ;
+    rdfs:label "how the initial source component is determined"@en .
+xsdref:obligationExtensionAxes a xsdref:PathHostObligation ;
+    rdfs:label "which extension axes are defined"@en .
+xsdref:obligationExtensionAccessors a xsdref:PathHostObligation ;
+    rdfs:label "which extension accessors are defined"@en .
+
+xsdref:xscdScheme a xsdref:XscdScheme ;
+    xptr:localPart "xscd" ;
+    xptr:hasSchemeName xsdref:xscdName ;
+    rdfs:label "xscd scheme"@en .
+
+xsdref:xscdName a xptr:UnqualifiedSchemeName ;
+    xptr:localPart "xscd" ;
+    rdfs:label "xscd"@en .

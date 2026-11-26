@@ -1,0 +1,168 @@
+@prefix xsdref: <https://hiltonroscoe.com/ns/gufo/xsdref#> .
+@prefix xptr: <https://hiltonroscoe.com/ns/gufo/xptr#> .
+@prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+@prefix xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xsdref#foundational-cq> a owl:Ontology ;
+    dc:title "XSD component designator competency questions"@en ;
+    rdfs:comment "Positive entailments for the purchase-order example, and negatives that are disjointness or an inconsistency probe. No question expects a count of 0."@en .
+
+xsdref:cq-imports-gufo a cq:Question ;
+    cq:id "imports-gufo" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xsdref#> owl:imports <http://purl.org/nemo/gufo#> }
+        """ .
+
+xsdref:cq-imports-markup a cq:Question ;
+    cq:id "imports-markup" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xsdref#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .
+
+xsdref:cq-imports-uri a cq:Question ;
+    cq:id "imports-uri" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xsdref#> owl:imports <https://hiltonroscoe.com/ns/gufo/uri#> }
+        """ .
+
+xsdref:cq-imports-xpointer a cq:Question ;
+    cq:id "imports-xpointer" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xsdref#> owl:imports <https://hiltonroscoe.com/ns/gufo/xptr#pointer> }
+        """ .
+
+xsdref:cq-absolute-is-uri a cq:Question ;
+    cq:id "absolute-designator-is-uri" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xsdref: <https://hiltonroscoe.com/ns/gufo/xsdref#>
+        PREFIX uri: <https://hiltonroscoe.com/ns/gufo/uri#>
+        ASK { xsdref:poPurchaseOrderType a uri:URI }
+        """ .
+
+xsdref:cq-relative-is-pointer a cq:Question ;
+    cq:id "relative-designator-is-scheme-based-pointer" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xsdref: <https://hiltonroscoe.com/ns/gufo/xsdref#>
+        PREFIX xptr: <https://hiltonroscoe.com/ns/gufo/xptr#>
+        ASK { xsdref:poRelative a xptr:SchemeBasedPointer }
+        """ .
+
+xsdref:cq-type-step a cq:Question ;
+    cq:id "type-step-is-a-step" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xsdref: <https://hiltonroscoe.com/ns/gufo/xsdref#>
+        ASK { xsdref:poTypeStep a xsdref:Step }
+        """ .
+
+xsdref:cq-publication a cq:Question ;
+    cq:id "publication-is-candidate-recommendation" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xsdref: <https://hiltonroscoe.com/ns/gufo/xsdref#>
+        ASK { xsdref:componentDesignatorsCr a xsdref:CandidateRecommendationPublication }
+        """ .
+
+xsdref:cq-language a cq:Question ;
+    cq:id "language-is-formal-language" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xsdref: <https://hiltonroscoe.com/ns/gufo/xsdref#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xsdref:componentDesignatorLanguage a markup:FormalLanguage }
+        """ .
+
+xsdref:cq-aligns a cq:Question ;
+    cq:id "designated-component-aligns-with-schema-component" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xsdref: <https://hiltonroscoe.com/ns/gufo/xsdref#>
+        PREFIX xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xsdref:DesignatedComponent markup:alignsWith xsdstr:SchemaComponent }
+        """ .
+
+xsdref:cq-schema-not-absolute a cq:Question ;
+    cq:id "schema-designator-disjoint-absolute" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xsdref:SchemaDesignator ;
+    cq:right xsdref:AbsoluteSchemaComponentDesignator .
+
+xsdref:cq-designatum-not-a-type a cq:Question ;
+    cq:id "designated-component-is-not-a-type" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xsdref:DesignatedComponent ;
+    cq:right <http://purl.org/nemo/gufo#Type> .
+
+xsdref:cq-scheme-not-element a cq:Question ;
+    cq:id "xscd-scheme-disjoint-element-scheme" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xsdref:XscdScheme ;
+    cq:right xptr:ElementScheme .
+
+xsdref:cq-canonical-not-abbreviated a cq:Question ;
+    cq:id "canonical-step-disjoint-abbreviated-step" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xsdref:CanonicalStep ;
+    cq:right xsdref:AbbreviatedStep .
+
+xsdref:cq-processor-not-run a cq:Question ;
+    cq:id "processor-disjoint-interpretation" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xsdref:XscdProcessor ;
+    cq:right xsdref:PathInterpretation .
+
+xsdref:cq-element-part-rejected a cq:Question ;
+    cq:id "relative-designator-rejects-element-part" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xsdref: <https://hiltonroscoe.com/ns/gufo/xsdref#> .
+        @prefix xptr: <https://hiltonroscoe.com/ns/gufo/xptr#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        xptr:hasPointerPart a owl:ObjectProperty .
+        xptr:ElementPointerPart a owl:Class .
+        xsdref:probeRelative a xsdref:RelativeSchemaComponentDesignator ;
+            xptr:hasPointerPart xsdref:probeElementPart .
+        xsdref:probeElementPart a xptr:ElementPointerPart .
+        """ .

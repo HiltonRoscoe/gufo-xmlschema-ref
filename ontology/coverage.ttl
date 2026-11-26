@@ -1,0 +1,607 @@
+@prefix xsdref: <https://hiltonroscoe.com/ns/gufo/xsdref#> .
+@prefix xptr: <https://hiltonroscoe.com/ns/gufo/xptr#> .
+@prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xsdref#coverage> a owl:Ontology ;
+    dc:title "XSD component designator clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Not part of the reasoned ontology."@en .
+
+xsdref:Coverage-status a cov:ClauseCoverage ;
+    cov:clauseNumber "status" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:CandidateRecommendationPublication .
+
+xsdref:Coverage-abstract a cov:ClauseCoverage ;
+    cov:clauseNumber "abstract" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:ComponentDesignatorLanguage .
+
+xsdref:Coverage-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:ComponentDesignatorLanguage , xsdref:DesignatedComponent .
+
+xsdref:Coverage-2-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:CanonicalSchemaComponentDesignator , xsdref:SchemaDesignator .
+
+xsdref:Coverage-2-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:ComponentDesignatorLanguage .
+
+xsdref:Coverage-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:SchemaDesignator , xsdref:AbsoluteSchemaComponentDesignator , xsdref:RelativeSchemaComponentDesignator .
+
+xsdref:Coverage-3-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:RelativeSchemaComponentDesignator , xsdref:XscdPointerPart .
+
+xsdref:Coverage-3-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:CanonicalSchemaComponentDesignator .
+
+xsdref:Coverage-3-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:DesignatorEquality .
+
+xsdref:Coverage-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:SchemaComponentPath .
+
+xsdref:Coverage-4-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:DefaultArc .
+
+xsdref:Coverage-4-2-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.2.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:BuiltInAxis , xsdref:ComponentKindName .
+
+xsdref:Coverage-4-2-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.2.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:SchemaComponentPath , xsdref:Step .
+
+xsdref:Coverage-4-2-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.2.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:poTypePath .
+
+xsdref:Coverage-4-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:Step , xsdref:PathInterpretation .
+
+xsdref:Coverage-4-3-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.3.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:IncompleteSchemaComponentPath .
+
+xsdref:Coverage-4-3-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.3.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xptr:XmlnsPointerPart .
+
+xsdref:Coverage-4-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:Axis .
+
+xsdref:Coverage-4-4-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:currentComponentAxis .
+
+xsdref:Coverage-4-4-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:annotationAxis .
+
+xsdref:Coverage-4-4-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:schemaAttributeAxis .
+
+xsdref:Coverage-4-4-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:schemaElementAxis .
+
+xsdref:Coverage-4-4-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:typeAxis .
+
+xsdref:Coverage-4-4-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:attributeGroupAxis .
+
+xsdref:Coverage-4-4-7 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.7" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:groupAxis .
+
+xsdref:Coverage-4-4-8 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.8" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:identityConstraintAxis .
+
+xsdref:Coverage-4-4-9 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.9" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:assertionAxis .
+
+xsdref:Coverage-4-4-10 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.10" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:alternativeAxis .
+
+xsdref:Coverage-4-4-11 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.11" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:notationAxis .
+
+xsdref:Coverage-4-4-12 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.12" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:modelAxis .
+
+xsdref:Coverage-4-4-13 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.13" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:anyAttributeAxis .
+
+xsdref:Coverage-4-4-14 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.14" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:anyAxis .
+
+xsdref:Coverage-4-4-15 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.15" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:facetAxis .
+
+xsdref:Coverage-4-4-16 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.16" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:scopeAxis .
+
+xsdref:Coverage-4-4-17 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.17" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:contextAxis .
+
+xsdref:Coverage-4-4-18 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.18" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:substitutionGroupAxis .
+
+xsdref:Coverage-4-4-19 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.19" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:baseTypeAxis .
+
+xsdref:Coverage-4-4-20 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.20" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:itemTypeAxis .
+
+xsdref:Coverage-4-4-21 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.21" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:memberTypeAxis .
+
+xsdref:Coverage-4-4-22 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.22" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:primitiveTypeAxis .
+
+xsdref:Coverage-4-4-23 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.23" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:keyAxis .
+
+xsdref:Coverage-4-4-24 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.24" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:attributeUseAxis .
+
+xsdref:Coverage-4-4-25 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.25" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:particleAxis .
+
+xsdref:Coverage-4-4-26 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.26" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:componentAxis .
+
+xsdref:Coverage-4-4-27 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.27" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:ImplicitAxis , xsdref:elidedComponentAxis .
+
+xsdref:Coverage-4-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Accessor results are a total order over component properties. OWL 2 DL does not state that order. The accessor names are individuals of xsdref:Accessor. The owner https://hiltonroscoe.com/ns/gufo/xsdstr# models W3C XML Schema Definition Language (XSD) 1.1 Part 1: Structures, W3C Recommendation 5 April 2012, not the cited Working Draft of 20 June 2008 and not XML Schema Part 1: Structures (Second Edition), 28 October 2004." .
+
+xsdref:Coverage-4-5-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:ComponentKindName .
+
+xsdref:Coverage-4-5-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The component-name accessor is a per-kind walk of the component graph. OWL 2 DL cannot state that walk. The owner https://hiltonroscoe.com/ns/gufo/xsdstr# models W3C XML Schema Definition Language (XSD) 1.1 Part 1: Structures, W3C Recommendation 5 April 2012, not the cited Working Draft of 20 June 2008 and not XML Schema Part 1: Structures (Second Edition), 28 October 2004." .
+
+xsdref:Coverage-4-5-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The component-variety accessor is a per-kind walk of the component graph. OWL 2 DL cannot state that walk. The owner https://hiltonroscoe.com/ns/gufo/xsdstr# models W3C XML Schema Definition Language (XSD) 1.1 Part 1: Structures, W3C Recommendation 5 April 2012, not the cited Working Draft of 20 June 2008 and not XML Schema Part 1: Structures (Second Edition), 28 October 2004." .
+
+xsdref:Coverage-4-5-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The component-children accessor is a per-kind walk of the component graph. OWL 2 DL cannot state that walk. The owner https://hiltonroscoe.com/ns/gufo/xsdstr# models W3C XML Schema Definition Language (XSD) 1.1 Part 1: Structures, W3C Recommendation 5 April 2012, not the cited Working Draft of 20 June 2008 and not XML Schema Part 1: Structures (Second Edition), 28 October 2004." .
+
+xsdref:Coverage-4-5-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The component-linked accessor is a per-kind walk of the component graph. OWL 2 DL cannot state that walk. The owner https://hiltonroscoe.com/ns/gufo/xsdstr# models W3C XML Schema Definition Language (XSD) 1.1 Part 1: Structures, W3C Recommendation 5 April 2012, not the cited Working Draft of 20 June 2008 and not XML Schema Part 1: Structures (Second Edition), 28 October 2004." .
+
+xsdref:Coverage-4-5-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The term accessor is a per-kind walk of the component graph. OWL 2 DL cannot state that walk. The owner https://hiltonroscoe.com/ns/gufo/xsdstr# models W3C XML Schema Definition Language (XSD) 1.1 Part 1: Structures, W3C Recommendation 5 April 2012, not the cited Working Draft of 20 June 2008 and not XML Schema Part 1: Structures (Second Edition), 28 October 2004." .
+
+xsdref:Coverage-4-5-7 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5.7" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The component-scope accessor is a per-kind walk of the component graph. OWL 2 DL cannot state that walk. The owner https://hiltonroscoe.com/ns/gufo/xsdstr# models W3C XML Schema Definition Language (XSD) 1.1 Part 1: Structures, W3C Recommendation 5 April 2012, not the cited Working Draft of 20 June 2008 and not XML Schema Part 1: Structures (Second Edition), 28 October 2004." .
+
+xsdref:Coverage-4-5-8 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5.8" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The assertions accessor is a per-kind walk of the component graph. OWL 2 DL cannot state that walk. The owner https://hiltonroscoe.com/ns/gufo/xsdstr# models W3C XML Schema Definition Language (XSD) 1.1 Part 1: Structures, W3C Recommendation 5 April 2012, not the cited Working Draft of 20 June 2008 and not XML Schema Part 1: Structures (Second Edition), 28 October 2004." .
+
+xsdref:Coverage-4-5-9 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5.9" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The annotations accessor is a per-kind walk of the component graph. OWL 2 DL cannot state that walk. The owner https://hiltonroscoe.com/ns/gufo/xsdstr# models W3C XML Schema Definition Language (XSD) 1.1 Part 1: Structures, W3C Recommendation 5 April 2012, not the cited Working Draft of 20 June 2008 and not XML Schema Part 1: Structures (Second Edition), 28 October 2004." .
+
+xsdref:Coverage-4-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Canonical construction walks the component graph and treats two particles as the same when an implementation reports them as the same. OWL 2 DL cannot state that report. The owner https://hiltonroscoe.com/ns/gufo/xsdstr# models W3C XML Schema Definition Language (XSD) 1.1 Part 1: Structures, W3C Recommendation 5 April 2012, not the cited Working Draft of 20 June 2008 and not XML Schema Part 1: Structures (Second Edition), 28 October 2004." .
+
+xsdref:Coverage-4-6-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.6.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:CanonicalSchemaComponentPath , xsdref:CanonicalStep .
+
+xsdref:Coverage-4-7 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.7" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:PathEquality .
+
+xsdref:Coverage-5-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:HostPathSpecification , xsdref:PathHostObligation .
+
+xsdref:Coverage-5-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:DesignatorConformance , xsdref:XscdProcessor , xsdref:PathInterpretation .
+
+xsdref:Coverage-5-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:ExtensionAxis , xsdref:ExtensionAccessor .
+
+xsdref:Coverage-6-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:poPurchaseOrderType .
+
+xsdref:Coverage-6-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:poPurchaseOrderType .
+
+xsdref:Coverage-6-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:componentAxis , xsdref:elidedComponentAxis .
+
+xsdref:Coverage-A a cov:ClauseCoverage ;
+    cov:clauseNumber "A" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The property appendix retabulates the component graph. OWL 2 DL cannot state that graph. The owner https://hiltonroscoe.com/ns/gufo/xsdstr# models W3C XML Schema Definition Language (XSD) 1.1 Part 1: Structures, W3C Recommendation 5 April 2012, not the cited Working Draft of 20 June 2008 and not XML Schema Part 1: Structures (Second Edition), 28 October 2004." .
+
+xsdref:Coverage-B a cov:ClauseCoverage ;
+    cov:clauseNumber "B" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:BuiltInAxis .
+
+xsdref:Coverage-C a cov:ClauseCoverage ;
+    cov:clauseNumber "C" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:SchemaComponentDesignator , xsdref:SchemaComponentPath , xsdref:DesignatedComponent .
+
+xsdref:Coverage-D-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "D.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The normative bibliography names the structures and datatypes owners, which model the Recommendations of 5 April 2012 rather than the Working Drafts of 20 June 2008 or the Second Editions of 28 October 2004, and it names the LEIRI Note of 3 November 2008, which has no ontology. Those entries are individuals in ontology/citations.ttl." .
+
+xsdref:Coverage-D-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "D.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The Primer (Second Edition, 28 October 2004) and DOM Level 3 Core (7 April 2004) have no ontology in this repository. They are citation individuals only." .
+
+xsdref:Coverage-prod-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:SchemaComponentDesignator .
+
+xsdref:Coverage-prod-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:AbsoluteSchemaComponentDesignator .
+
+xsdref:Coverage-prod-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:SchemaDesignator .
+
+xsdref:Coverage-prod-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-4" ;
+    cov:status "encoded" ;
+    cov:addressedBy uri:URI .
+
+xsdref:Coverage-prod-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-5" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:RelativeSchemaComponentDesignator .
+
+xsdref:Coverage-prod-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-6" ;
+    cov:status "encoded" ;
+    cov:addressedBy xptr:XmlnsPointerPart .
+
+xsdref:Coverage-prod-7 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-7" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:XscdPointerPart .
+
+xsdref:Coverage-prod-8 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-8" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:SchemaComponentPath .
+
+xsdref:Coverage-prod-9 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-9" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:RootSchemaPath .
+
+xsdref:Coverage-prod-10 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-10" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:Step .
+
+xsdref:Coverage-prod-11 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-11" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:StepSeparator .
+
+xsdref:Coverage-prod-12 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-12" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:ComponentAxisSeparator .
+
+xsdref:Coverage-prod-13 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-13" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:Step .
+
+xsdref:Coverage-prod-14 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-14" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:AbbreviatedStep .
+
+xsdref:Coverage-prod-15 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-15" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:AbbrevAttributeStep .
+
+xsdref:Coverage-prod-16 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-16" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:AbbrevElementStep .
+
+xsdref:Coverage-prod-17 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-17" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:AbbrevTypeStep .
+
+xsdref:Coverage-prod-18 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-18" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:AbbrevCurrentComponentStep .
+
+xsdref:Coverage-prod-19 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-19" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:Axis .
+
+xsdref:Coverage-prod-20 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-20" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:NameTest .
+
+xsdref:Coverage-prod-21 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-21" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:WildcardNameTest .
+
+xsdref:Coverage-prod-22 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-22" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:ExtensionAccessor .
+
+xsdref:Coverage-prod-23 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-23" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:ExtensionAxis .
+
+xsdref:Coverage-prod-24 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-24" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:PositionalPredicate .
+
+xsdref:Coverage-prod-25 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-25" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:currentComponentAxis .
+
+xsdref:Coverage-prod-26 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-26" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:annotationAxis .
+
+xsdref:Coverage-prod-27 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-27" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:schemaAttributeAxis .
+
+xsdref:Coverage-prod-28 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-28" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:schemaElementAxis .
+
+xsdref:Coverage-prod-29 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-29" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:typeAxis .
+
+xsdref:Coverage-prod-30 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-30" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:attributeGroupAxis .
+
+xsdref:Coverage-prod-31 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-31" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:groupAxis .
+
+xsdref:Coverage-prod-32 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-32" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:identityConstraintAxis .
+
+xsdref:Coverage-prod-33 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-33" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:assertionAxis .
+
+xsdref:Coverage-prod-34 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-34" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:alternativeAxis .
+
+xsdref:Coverage-prod-35 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-35" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:notationAxis .
+
+xsdref:Coverage-prod-36 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-36" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:modelAxis .
+
+xsdref:Coverage-prod-37 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-37" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:anyAttributeAxis .
+
+xsdref:Coverage-prod-38 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-38" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:anyAxis .
+
+xsdref:Coverage-prod-39 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-39" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:facetAxis .
+
+xsdref:Coverage-prod-40 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-40" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:scopeAxis .
+
+xsdref:Coverage-prod-41 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-41" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:contextAxis .
+
+xsdref:Coverage-prod-42 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-42" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:substitutionGroupAxis .
+
+xsdref:Coverage-prod-43 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-43" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:baseTypeAxis .
+
+xsdref:Coverage-prod-44 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-44" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:itemTypeAxis .
+
+xsdref:Coverage-prod-45 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-45" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:memberTypeAxis .
+
+xsdref:Coverage-prod-46 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-46" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:primitiveTypeAxis .
+
+xsdref:Coverage-prod-47 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-47" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:keyAxis .
+
+xsdref:Coverage-prod-48 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-48" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:attributeUseAxis .
+
+xsdref:Coverage-prod-49 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-49" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:particleAxis .
+
+xsdref:Coverage-prod-50 a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-50" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdref:componentAxis .
+

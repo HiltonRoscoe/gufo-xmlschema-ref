@@ -1,0 +1,110 @@
+FILE references/CR-xmlschema-ref-20100119.html
+SECTIONS
+w3c-xml-schema-definition-language-xsd-component-designators		 W3C XML Schema Definition Language (XSD): Component Designators
+w3c-candidate-recommendation-19-january-2010	w3c-xml-schema-definition-language-xsd-component-designators	 W3C Candidate Recommendation 19 January 2010
+abstract	w3c-xml-schema-definition-language-xsd-component-designators	 Abstract
+status-of-this-document	w3c-xml-schema-definition-language-xsd-component-designators	 Status of this Document
+table-of-contents	w3c-xml-schema-definition-language-xsd-component-designators	 Table of Contents
+appendices	table-of-contents	 Appendices
+1-introduction-non-normative	w3c-xml-schema-definition-language-xsd-component-designators	 1 Introduction (Non-Normative)
+2-goals-and-use-cases-non-normative	w3c-xml-schema-definition-language-xsd-component-designators	 2 Goals and Use Cases (Non-Normative)
+2-1-requirements	2-goals-and-use-cases-non-normative	 2.1 Requirements
+2-2-use-cases	2-goals-and-use-cases-non-normative	 2.2 Use Cases
+3-schema-component-designators	w3c-xml-schema-definition-language-xsd-component-designators	 3 Schema Component Designators
+key-relative-scd	3-schema-component-designators	 3.1 Schema Component Designator Syntax
+ebnf	key-relative-scd	 EBNF
+NT-XscdPointerPart	3-schema-component-designators	 3.2 Canonical Schema Component Designators
+key-canonicalized-xscd	3-schema-component-designators	 3.3 Equality of Schema Component Designators
+key-equal-scd	w3c-xml-schema-definition-language-xsd-component-designators	 4 Schema Component Paths
+4-1-schema-component-graph-traversal	key-equal-scd	 4.1 Schema Component Graph Traversal
+key-default-arc	key-equal-scd	 4.2 Schema Component Path Syntax
+4-2-1-namespaces	key-default-arc	 4.2.1 Namespaces
+4-2-2-ebnf-for-schema-component-path-syntax	key-default-arc	 4.2.2 EBNF for Schema Component Path Syntax
+path-ebnf	4-2-2-ebnf-for-schema-component-path-syntax	 Path EBNF
+NT-Predicate	key-default-arc	 4.2.3 Examples of Schema Component Paths (Non-Normative)
+4-3-interpretation-of-schema-component-paths	key-equal-scd	 4.3 Interpretation of Schema Component Paths
+key-scp-pospred	4-3-interpretation-of-schema-component-paths	 4.3.1 Incomplete Schema Component Paths
+4-3-2-namespaces	4-3-interpretation-of-schema-component-paths	 4.3.2 Namespaces
+4-4-schema-component-path-axes	key-equal-scd	 4.4 Schema Component Path Axes
+key-scp-axis	4-4-schema-component-path-axes	 4.4.1 The currentComponent Axis
+axis-currentComponent	key-scp-axis	 
+NT-CurrentComponentAxis	4-4-schema-component-path-axes	 4.4.2 The annotation Axis
+axis-annotation	NT-CurrentComponentAxis	 
+NT-AnnotationAxis	4-4-schema-component-path-axes	 4.4.3 The schemaAttribute Axis
+axis-schemaAttribute	NT-AnnotationAxis	 
+NT-SchemaAttributeAxis	4-4-schema-component-path-axes	 4.4.4 The schemaElement Axis
+axis-schemaElement	NT-SchemaAttributeAxis	 
+NT-SchemaElementAxis	4-4-schema-component-path-axes	 4.4.5 The type Axis
+axis-type	NT-SchemaElementAxis	 
+NT-TypeAxis	4-4-schema-component-path-axes	 4.4.6 The attributeGroup Axis
+axis-attributeGroup	NT-TypeAxis	 
+NT-AttributeGroupAxis	4-4-schema-component-path-axes	 4.4.7 The group Axis
+axis-group	NT-AttributeGroupAxis	 
+NT-GroupAxis	4-4-schema-component-path-axes	 4.4.8 The identityConstraint Axis
+axis-identityConstraint	NT-GroupAxis	 
+NT-IdentityConstraintAxis	4-4-schema-component-path-axes	 4.4.9 The assertion Axis
+axis-assertion	NT-IdentityConstraintAxis	 
+NT-AssertionAxis	4-4-schema-component-path-axes	 4.4.10 The alternative Axis
+axis-alternatives	NT-AssertionAxis	 
+NT-AlternativeAxis	4-4-schema-component-path-axes	 4.4.11 The notation Axis
+axis-notation	NT-AlternativeAxis	 
+NT-NotationAxis	4-4-schema-component-path-axes	 4.4.12 The model Axis
+axis-model	NT-NotationAxis	 
+NT-ModelAxis	4-4-schema-component-path-axes	 4.4.13 The anyAttribute Axis
+axis-anyAttribute	NT-ModelAxis	 
+NT-AnyAttributeAxis	4-4-schema-component-path-axes	 4.4.14 The any Axis
+axis-any	NT-AnyAttributeAxis	 
+NT-AnyAxis	4-4-schema-component-path-axes	 4.4.15 The facet Axis
+axis-facet	NT-AnyAxis	 
+NT-FacetAxis	4-4-schema-component-path-axes	 4.4.16 The scope Axis
+axis-scope	NT-FacetAxis	 
+NT-ScopeAxis	4-4-schema-component-path-axes	 4.4.17 The context Axis
+axis-context	NT-ScopeAxis	 
+NT-ContextAxis	4-4-schema-component-path-axes	 4.4.18 The substitutionGroup Axis
+axis-substitutionGroup	NT-ContextAxis	 
+NT-SubstitutionGroupAxis	4-4-schema-component-path-axes	 4.4.19 The baseType Axis
+axis-baseType	NT-SubstitutionGroupAxis	 
+NT-BaseTypeAxis	4-4-schema-component-path-axes	 4.4.20 The itemType Axis
+axis-itemType	NT-BaseTypeAxis	 
+NT-ItemTypeAxis	4-4-schema-component-path-axes	 4.4.21 The memberType Axis
+axis-memberType	NT-ItemTypeAxis	 
+NT-MemberTypeAxis	4-4-schema-component-path-axes	 4.4.22 The primitiveType Axis
+axis-primitiveType	NT-MemberTypeAxis	 
+NT-PrimitiveTypeAxis	4-4-schema-component-path-axes	 4.4.23 The key Axis
+axis-key	NT-PrimitiveTypeAxis	 
+NT-KeyAxis	4-4-schema-component-path-axes	 4.4.24 The attributeUse Axis
+axis-attributeUse	NT-KeyAxis	 
+NT-AttributeUseAxis	4-4-schema-component-path-axes	 4.4.25 The particle Axis
+axis-particle	NT-AttributeUseAxis	 
+NT-ParticleAxis	4-4-schema-component-path-axes	 4.4.26 The component Axis
+axis-component	NT-ParticleAxis	 
+NT-ComponentAxis	4-4-schema-component-path-axes	 4.4.27 The elided-component Axis
+axis-elided-component	key-equal-scd	 4.5 Accessors
+4-5-1-component-kind-accessor	axis-elided-component	 4.5.1 component-kind Accessor
+4-5-2-component-name-accessor	axis-elided-component	 4.5.2 component-name Accessor
+4-5-3-component-variety-accessor	axis-elided-component	 4.5.3 component-variety Accessor
+4-5-4-component-children-accessor	axis-elided-component	 4.5.4 component-children Accessor
+4-5-5-component-linked-accessor	axis-elided-component	 4.5.5 component-linked Accessor
+4-5-6-term-accessor	axis-elided-component	 4.5.6 term Accessor
+4-5-7-component-scope-accessor	axis-elided-component	 4.5.7 component-scope Accessor
+4-5-8-assertions-accessor	axis-elided-component	 4.5.8 assertions Accessor
+4-5-9-annotations-accessor	axis-elided-component	 4.5.9 annotations Accessor
+4-6-canonical-schema-component-paths	key-equal-scd	 4.6 Canonical Schema Component Paths
+key-same-particle	4-6-canonical-schema-component-paths	 4.6.1 Canonical Syntax
+4-7-equality-of-schema-component-paths	key-equal-scd	 4.7 Equality of Schema Component Paths
+key-equal-path	w3c-xml-schema-definition-language-xsd-component-designators	 5 Conformance
+5-1-schema-component-path-conformance	key-equal-path	 5.1 Schema Component Path Conformance
+5-2-schema-component-designator-conformance	key-equal-path	 5.2 Schema Component Designator Conformance
+5-3-extensibility	key-equal-path	 5.3 Extensibility
+6-examples-non-normative	w3c-xml-schema-definition-language-xsd-component-designators	 6 Examples (Non-Normative)
+6-1-extended-primer-example	6-examples-non-normative	 6.1 Extended Primer Example
+6-2-additional-examples	6-examples-non-normative	 6.2 Additional Examples
+6-3-examples-with-component-and-elided-component-axes-non-normative	6-examples-non-normative	 6.3 Examples with component and elided-component Axes (Non-Normative)
+a-schema-component-properties-non-normative	w3c-xml-schema-definition-language-xsd-component-designators	 A Schema Component Properties (Non-Normative)
+b-summary-of-component-axes-non-normative	w3c-xml-schema-definition-language-xsd-component-designators	 B Summary of Component Axes (Non-Normative)
+c-glossary-non-normative	w3c-xml-schema-definition-language-xsd-component-designators	 C Glossary (Non-Normative)
+d-references	w3c-xml-schema-definition-language-xsd-component-designators	 D References
+d-1-normative-references	d-references	 D.1 Normative References
+leiri	d-references	 D.2 Non-normative Informational References
+PRODUCTIONS
+PROVISIONS

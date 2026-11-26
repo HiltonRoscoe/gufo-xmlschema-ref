@@ -1,0 +1,81 @@
+@prefix xsdref: <https://hiltonroscoe.com/ns/gufo/xsdref#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any axiom. The clause map is docs/clause-map.md.
+# This document is W3C XML Schema Definition Language (XSD): Component Designators,
+# W3C Candidate Recommendation 19 January 2010.
+#
+# XSD 1.1 Part 1. Cited edition "XML Schema Definition Language (XSD) 1.1 Part 1:
+# Structures, World Wide Web Consortium, 20 June 2008". Modeled edition
+# "W3C XML Schema Definition Language (XSD) 1.1 Part 1: Structures, W3C
+# Recommendation 5 April 2012" at https://hiltonroscoe.com/ns/gufo/xsdstr#.
+# The latest-version link does not make the strings match. The text also keeps
+# the XML Schema 1.0 component model. T2. This spine does not import that
+# ontology. No schema component is redeclared. This owner axiom is false of an
+# element declaration a path designates: xsdstr:SchemaComponent is an abstract
+# individual, and xsdstr:ElementDeclaration is a gufo:Type, and a type is not
+# an individual. Section 4.5.1 lists an element declaration as a schema
+# component. Alignment is markup:alignsWith in ontology/alignment.ttl.
+#
+# XSD 1.1 Part 2. Cited edition "XML Schema Definition Language (XSD) 1.1 Part 2:
+# Datatypes, World Wide Web Consortium, 20 June 2008". Modeled edition
+# "W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes, W3C
+# Recommendation 5 April 2012" at https://hiltonroscoe.com/ns/gufo/xsddt#.
+# T2. Not imported. This owner axiom is false of a simple type a path
+# designates: a datatype that classifies values is a gufo:Type and is not an
+# abstract individual. xsddt:SimpleTypeDefinition is not subclassed and not
+# redeclared.
+#
+# XPointer Framework and the xmlns() scheme, both 25 March 2003, are the
+# modeled edition of https://hiltonroscoe.com/ns/gufo/xptr#. No owner axiom of
+# xptr:Scheme, xptr:PointerPart, xptr:SchemeBasedPointer, or
+# xptr:XmlnsPointerPart is false. This spine imports
+# https://hiltonroscoe.com/ns/gufo/xptr#pointer and does not redeclare the
+# xmlns() pointer part.
+#
+# RFC 3986, January 2005, is the modeled edition of
+# https://hiltonroscoe.com/ns/gufo/uri#. No owner axiom of uri:URI is false.
+# This spine imports that ontology and does not declare a second URI class.
+#
+# RFC 3987 and the LEIRI Note are citations. The canonical result is a URI.
+# The character mapping is not an OWL function. No IRI class is declared.
+# Section 4.3.2 names an infoset property and no dated edition. The infoset
+# ontology is not imported. No information item is declared.
+
+<https://hiltonroscoe.com/ns/gufo/xsdref#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+            <https://hiltonroscoe.com/ns/gufo/markup#> ,
+            <https://hiltonroscoe.com/ns/gufo/uri#> ,
+            <https://hiltonroscoe.com/ns/gufo/xptr#pointer> ;
+    dc:title "gUFO-XSD Component Designators spine"@en ;
+    rdfs:comment """
+        Spine of W3C XML Schema Definition Language (XSD): Component Designators,
+        W3C Candidate Recommendation 19 January 2010.
+        Imports gUFO, markup, the URI ontology, and the XPointer pointer module.
+        No domain class is declared in this file.
+        Does not import https://hiltonroscoe.com/ns/gufo/xsdstr# or
+        https://hiltonroscoe.com/ns/gufo/xsddt#.
+        The cited structures edition is the Working Draft of 20 June 2008.
+        The modeled structures edition is the Recommendation of 5 April 2012.
+        This owner axiom is false of an element declaration a path designates:
+        xsdstr:SchemaComponent is an abstract individual, and
+        xsdstr:ElementDeclaration is a gufo:Type, and a type is not an individual.
+        No schema component class is redeclared.
+        No owner axiom of uri:URI or of xptr:Scheme is false.
+        Do not paste specification text.
+        xsdref:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+        This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+        This module does not import https://hiltonroscoe.com/ns/gufo/citation#.
+    """@en .
+
+xsdref:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .

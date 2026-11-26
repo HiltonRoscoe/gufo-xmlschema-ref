@@ -1,0 +1,861 @@
+@prefix xsdref: <https://hiltonroscoe.com/ns/gufo/xsdref#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xsdref#clauses> a owl:Ontology ;
+    dc:title "XSD component designator clause manifest"@en ;
+    rdfs:comment "Leaf-clause enumeration of the Candidate Recommendation of 19 January 2010. Numbers are the specification's own numbers. Extractor section ids are in docs/clause-map.md. Not part of the reasoned ontology."@en .
+
+xsdref:Clause-status a cov:Clause ;
+    cov:clauseNumber "status" ;
+    cov:clauseTitle "Status of this document" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2"  .
+
+xsdref:Clause-abstract a cov:Clause ;
+    cov:clauseNumber "abstract" ;
+    cov:clauseTitle "Abstract" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2"  .
+
+xsdref:Clause-1 a cov:Clause ;
+    cov:clauseNumber "1" ;
+    cov:clauseTitle "Introduction" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2"  .
+
+xsdref:Clause-2 a cov:Clause ;
+    cov:clauseNumber "2" ;
+    cov:clauseTitle "Goals and use cases" ;
+    cov:isLeaf false  .
+
+xsdref:Clause-2-1 a cov:Clause ;
+    cov:clauseNumber "2.1" ;
+    cov:clauseTitle "Requirements" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-2  .
+
+xsdref:Clause-2-2 a cov:Clause ;
+    cov:clauseNumber "2.2" ;
+    cov:clauseTitle "Use cases" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-2  .
+
+xsdref:Clause-3 a cov:Clause ;
+    cov:clauseNumber "3" ;
+    cov:clauseTitle "Schema component designators" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2"  .
+
+xsdref:Clause-3-1 a cov:Clause ;
+    cov:clauseNumber "3.1" ;
+    cov:clauseTitle "Schema component designator syntax" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-3  .
+
+xsdref:Clause-3-2 a cov:Clause ;
+    cov:clauseNumber "3.2" ;
+    cov:clauseTitle "Canonical schema component designators" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-3  .
+
+xsdref:Clause-3-3 a cov:Clause ;
+    cov:clauseNumber "3.3" ;
+    cov:clauseTitle "Equality of schema component designators" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-3  .
+
+xsdref:Clause-4 a cov:Clause ;
+    cov:clauseNumber "4" ;
+    cov:clauseTitle "Schema component paths" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2"  .
+
+xsdref:Clause-4-1 a cov:Clause ;
+    cov:clauseNumber "4.1" ;
+    cov:clauseTitle "Schema component graph traversal" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4  .
+
+xsdref:Clause-4-2 a cov:Clause ;
+    cov:clauseNumber "4.2" ;
+    cov:clauseTitle "Schema component path syntax" ;
+    cov:isLeaf false ;
+    cov:parentClause xsdref:Clause-4  .
+
+xsdref:Clause-4-2-1 a cov:Clause ;
+    cov:clauseNumber "4.2.1" ;
+    cov:clauseTitle "Namespaces" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2  .
+
+xsdref:Clause-4-2-2 a cov:Clause ;
+    cov:clauseNumber "4.2.2" ;
+    cov:clauseTitle "EBNF for schema component path syntax" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2  .
+
+xsdref:Clause-4-2-3 a cov:Clause ;
+    cov:clauseNumber "4.2.3" ;
+    cov:clauseTitle "Examples of schema component paths" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2  .
+
+xsdref:Clause-4-3 a cov:Clause ;
+    cov:clauseNumber "4.3" ;
+    cov:clauseTitle "Interpretation of schema component paths" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4  .
+
+xsdref:Clause-4-3-1 a cov:Clause ;
+    cov:clauseNumber "4.3.1" ;
+    cov:clauseTitle "Incomplete schema component paths" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-3  .
+
+xsdref:Clause-4-3-2 a cov:Clause ;
+    cov:clauseNumber "4.3.2" ;
+    cov:clauseTitle "Namespaces in force for a designator" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-3  .
+
+xsdref:Clause-4-4 a cov:Clause ;
+    cov:clauseNumber "4.4" ;
+    cov:clauseTitle "Schema component path axes" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4  .
+
+xsdref:Clause-4-4-1 a cov:Clause ;
+    cov:clauseNumber "4.4.1" ;
+    cov:clauseTitle "The currentComponentAxis axis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-4  .
+
+xsdref:Clause-4-4-2 a cov:Clause ;
+    cov:clauseNumber "4.4.2" ;
+    cov:clauseTitle "The annotationAxis axis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-4  .
+
+xsdref:Clause-4-4-3 a cov:Clause ;
+    cov:clauseNumber "4.4.3" ;
+    cov:clauseTitle "The schemaAttributeAxis axis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-4  .
+
+xsdref:Clause-4-4-4 a cov:Clause ;
+    cov:clauseNumber "4.4.4" ;
+    cov:clauseTitle "The schemaElementAxis axis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-4  .
+
+xsdref:Clause-4-4-5 a cov:Clause ;
+    cov:clauseNumber "4.4.5" ;
+    cov:clauseTitle "The typeAxis axis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-4  .
+
+xsdref:Clause-4-4-6 a cov:Clause ;
+    cov:clauseNumber "4.4.6" ;
+    cov:clauseTitle "The attributeGroupAxis axis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-4  .
+
+xsdref:Clause-4-4-7 a cov:Clause ;
+    cov:clauseNumber "4.4.7" ;
+    cov:clauseTitle "The groupAxis axis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-4  .
+
+xsdref:Clause-4-4-8 a cov:Clause ;
+    cov:clauseNumber "4.4.8" ;
+    cov:clauseTitle "The identityConstraintAxis axis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-4  .
+
+xsdref:Clause-4-4-9 a cov:Clause ;
+    cov:clauseNumber "4.4.9" ;
+    cov:clauseTitle "The assertionAxis axis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-4  .
+
+xsdref:Clause-4-4-10 a cov:Clause ;
+    cov:clauseNumber "4.4.10" ;
+    cov:clauseTitle "The alternativeAxis axis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-4  .
+
+xsdref:Clause-4-4-11 a cov:Clause ;
+    cov:clauseNumber "4.4.11" ;
+    cov:clauseTitle "The notationAxis axis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-4  .
+
+xsdref:Clause-4-4-12 a cov:Clause ;
+    cov:clauseNumber "4.4.12" ;
+    cov:clauseTitle "The modelAxis axis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-4  .
+
+xsdref:Clause-4-4-13 a cov:Clause ;
+    cov:clauseNumber "4.4.13" ;
+    cov:clauseTitle "The anyAttributeAxis axis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-4  .
+
+xsdref:Clause-4-4-14 a cov:Clause ;
+    cov:clauseNumber "4.4.14" ;
+    cov:clauseTitle "The anyAxis axis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-4  .
+
+xsdref:Clause-4-4-15 a cov:Clause ;
+    cov:clauseNumber "4.4.15" ;
+    cov:clauseTitle "The facetAxis axis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-4  .
+
+xsdref:Clause-4-4-16 a cov:Clause ;
+    cov:clauseNumber "4.4.16" ;
+    cov:clauseTitle "The scopeAxis axis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-4  .
+
+xsdref:Clause-4-4-17 a cov:Clause ;
+    cov:clauseNumber "4.4.17" ;
+    cov:clauseTitle "The contextAxis axis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-4  .
+
+xsdref:Clause-4-4-18 a cov:Clause ;
+    cov:clauseNumber "4.4.18" ;
+    cov:clauseTitle "The substitutionGroupAxis axis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-4  .
+
+xsdref:Clause-4-4-19 a cov:Clause ;
+    cov:clauseNumber "4.4.19" ;
+    cov:clauseTitle "The baseTypeAxis axis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-4  .
+
+xsdref:Clause-4-4-20 a cov:Clause ;
+    cov:clauseNumber "4.4.20" ;
+    cov:clauseTitle "The itemTypeAxis axis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-4  .
+
+xsdref:Clause-4-4-21 a cov:Clause ;
+    cov:clauseNumber "4.4.21" ;
+    cov:clauseTitle "The memberTypeAxis axis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-4  .
+
+xsdref:Clause-4-4-22 a cov:Clause ;
+    cov:clauseNumber "4.4.22" ;
+    cov:clauseTitle "The primitiveTypeAxis axis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-4  .
+
+xsdref:Clause-4-4-23 a cov:Clause ;
+    cov:clauseNumber "4.4.23" ;
+    cov:clauseTitle "The keyAxis axis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-4  .
+
+xsdref:Clause-4-4-24 a cov:Clause ;
+    cov:clauseNumber "4.4.24" ;
+    cov:clauseTitle "The attributeUseAxis axis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-4  .
+
+xsdref:Clause-4-4-25 a cov:Clause ;
+    cov:clauseNumber "4.4.25" ;
+    cov:clauseTitle "The particleAxis axis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-4  .
+
+xsdref:Clause-4-4-26 a cov:Clause ;
+    cov:clauseNumber "4.4.26" ;
+    cov:clauseTitle "The componentAxis axis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-4  .
+
+xsdref:Clause-4-4-27 a cov:Clause ;
+    cov:clauseNumber "4.4.27" ;
+    cov:clauseTitle "The elided-component axis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-4  .
+
+xsdref:Clause-4-5 a cov:Clause ;
+    cov:clauseNumber "4.5" ;
+    cov:clauseTitle "Accessors" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4  .
+
+xsdref:Clause-4-5-1 a cov:Clause ;
+    cov:clauseNumber "4.5.1" ;
+    cov:clauseTitle "component-kind accessor" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-5  .
+
+xsdref:Clause-4-5-2 a cov:Clause ;
+    cov:clauseNumber "4.5.2" ;
+    cov:clauseTitle "component-name accessor" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-5  .
+
+xsdref:Clause-4-5-3 a cov:Clause ;
+    cov:clauseNumber "4.5.3" ;
+    cov:clauseTitle "component-variety accessor" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-5  .
+
+xsdref:Clause-4-5-4 a cov:Clause ;
+    cov:clauseNumber "4.5.4" ;
+    cov:clauseTitle "component-children accessor" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-5  .
+
+xsdref:Clause-4-5-5 a cov:Clause ;
+    cov:clauseNumber "4.5.5" ;
+    cov:clauseTitle "component-linked accessor" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-5  .
+
+xsdref:Clause-4-5-6 a cov:Clause ;
+    cov:clauseNumber "4.5.6" ;
+    cov:clauseTitle "term accessor" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-5  .
+
+xsdref:Clause-4-5-7 a cov:Clause ;
+    cov:clauseNumber "4.5.7" ;
+    cov:clauseTitle "component-scope accessor" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-5  .
+
+xsdref:Clause-4-5-8 a cov:Clause ;
+    cov:clauseNumber "4.5.8" ;
+    cov:clauseTitle "assertions accessor" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-5  .
+
+xsdref:Clause-4-5-9 a cov:Clause ;
+    cov:clauseNumber "4.5.9" ;
+    cov:clauseTitle "annotations accessor" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-5  .
+
+xsdref:Clause-4-6 a cov:Clause ;
+    cov:clauseNumber "4.6" ;
+    cov:clauseTitle "Canonical schema component paths" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4  .
+
+xsdref:Clause-4-6-1 a cov:Clause ;
+    cov:clauseNumber "4.6.1" ;
+    cov:clauseTitle "Canonical syntax" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-6  .
+
+xsdref:Clause-4-7 a cov:Clause ;
+    cov:clauseNumber "4.7" ;
+    cov:clauseTitle "Equality of schema component paths" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4  .
+
+xsdref:Clause-5 a cov:Clause ;
+    cov:clauseNumber "5" ;
+    cov:clauseTitle "Conformance" ;
+    cov:isLeaf false  .
+
+xsdref:Clause-5-1 a cov:Clause ;
+    cov:clauseNumber "5.1" ;
+    cov:clauseTitle "Schema component path conformance" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-5  .
+
+xsdref:Clause-5-2 a cov:Clause ;
+    cov:clauseNumber "5.2" ;
+    cov:clauseTitle "Schema component designator conformance" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-5  .
+
+xsdref:Clause-5-3 a cov:Clause ;
+    cov:clauseNumber "5.3" ;
+    cov:clauseTitle "Extensibility" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-5  .
+
+xsdref:Clause-6 a cov:Clause ;
+    cov:clauseNumber "6" ;
+    cov:clauseTitle "Examples" ;
+    cov:isLeaf false  .
+
+xsdref:Clause-6-1 a cov:Clause ;
+    cov:clauseNumber "6.1" ;
+    cov:clauseTitle "Extended primer example" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-6  .
+
+xsdref:Clause-6-2 a cov:Clause ;
+    cov:clauseNumber "6.2" ;
+    cov:clauseTitle "Additional examples" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-6  .
+
+xsdref:Clause-6-3 a cov:Clause ;
+    cov:clauseNumber "6.3" ;
+    cov:clauseTitle "Examples with component and elided-component axes" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-6  .
+
+xsdref:Clause-A a cov:Clause ;
+    cov:clauseNumber "A" ;
+    cov:clauseTitle "Schema component properties" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2"  .
+
+xsdref:Clause-B a cov:Clause ;
+    cov:clauseNumber "B" ;
+    cov:clauseTitle "Summary of component axes" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2"  .
+
+xsdref:Clause-C a cov:Clause ;
+    cov:clauseNumber "C" ;
+    cov:clauseTitle "Glossary" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2"  .
+
+xsdref:Clause-D a cov:Clause ;
+    cov:clauseNumber "D" ;
+    cov:clauseTitle "References" ;
+    cov:isLeaf false  .
+
+xsdref:Clause-D-1 a cov:Clause ;
+    cov:clauseNumber "D.1" ;
+    cov:clauseTitle "Normative references" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-D  .
+
+xsdref:Clause-D-2 a cov:Clause ;
+    cov:clauseNumber "D.2" ;
+    cov:clauseTitle "Non-normative informational references" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-D  .
+
+xsdref:Clause-prod-1 a cov:Clause ;
+    cov:clauseNumber "prod-1" ;
+    cov:clauseTitle "SchemaComponentDesignator" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-3-1  .
+
+xsdref:Clause-prod-2 a cov:Clause ;
+    cov:clauseNumber "prod-2" ;
+    cov:clauseTitle "AbsoluteSchemaComponentDesignator" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-3-1  .
+
+xsdref:Clause-prod-3 a cov:Clause ;
+    cov:clauseNumber "prod-3" ;
+    cov:clauseTitle "SchemaDesignator" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-3-1  .
+
+xsdref:Clause-prod-4 a cov:Clause ;
+    cov:clauseNumber "prod-4" ;
+    cov:clauseTitle "AnyURI" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-3-1  .
+
+xsdref:Clause-prod-5 a cov:Clause ;
+    cov:clauseNumber "prod-5" ;
+    cov:clauseTitle "RelativeSchemaComponentDesignator" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-3-1  .
+
+xsdref:Clause-prod-6 a cov:Clause ;
+    cov:clauseNumber "prod-6" ;
+    cov:clauseTitle "XmlnsPointerPart" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-3-1  .
+
+xsdref:Clause-prod-7 a cov:Clause ;
+    cov:clauseNumber "prod-7" ;
+    cov:clauseTitle "XscdPointerPart" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-3-1  .
+
+xsdref:Clause-prod-8 a cov:Clause ;
+    cov:clauseNumber "prod-8" ;
+    cov:clauseTitle "SchemaComponentPath" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-9 a cov:Clause ;
+    cov:clauseNumber "prod-9" ;
+    cov:clauseTitle "SchemaStep" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-10 a cov:Clause ;
+    cov:clauseNumber "prod-10" ;
+    cov:clauseTitle "RelativeSchemaComponentPath" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-11 a cov:Clause ;
+    cov:clauseNumber "prod-11" ;
+    cov:clauseTitle "StepSeparator" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-12 a cov:Clause ;
+    cov:clauseNumber "prod-12" ;
+    cov:clauseTitle "ComponentAxisSeparator" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-13 a cov:Clause ;
+    cov:clauseNumber "prod-13" ;
+    cov:clauseTitle "Step" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-14 a cov:Clause ;
+    cov:clauseNumber "prod-14" ;
+    cov:clauseTitle "AbbrevStep" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-15 a cov:Clause ;
+    cov:clauseNumber "prod-15" ;
+    cov:clauseTitle "AbbrevAttributeStep" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-16 a cov:Clause ;
+    cov:clauseNumber "prod-16" ;
+    cov:clauseTitle "AbbrevElementStep" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-17 a cov:Clause ;
+    cov:clauseNumber "prod-17" ;
+    cov:clauseTitle "AbbrevTypeStep" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-18 a cov:Clause ;
+    cov:clauseNumber "prod-18" ;
+    cov:clauseTitle "AbbrevCurrentComponentStep" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-19 a cov:Clause ;
+    cov:clauseNumber "prod-19" ;
+    cov:clauseTitle "Axis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-20 a cov:Clause ;
+    cov:clauseNumber "prod-20" ;
+    cov:clauseTitle "NameTest" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-21 a cov:Clause ;
+    cov:clauseNumber "prod-21" ;
+    cov:clauseTitle "WildcardNameTest" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-22 a cov:Clause ;
+    cov:clauseNumber "prod-22" ;
+    cov:clauseTitle "ExtensionAccessor" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-23 a cov:Clause ;
+    cov:clauseNumber "prod-23" ;
+    cov:clauseTitle "ExtensionAxis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-24 a cov:Clause ;
+    cov:clauseNumber "prod-24" ;
+    cov:clauseTitle "Predicate" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-25 a cov:Clause ;
+    cov:clauseNumber "prod-25" ;
+    cov:clauseTitle "currentComponentAxis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-26 a cov:Clause ;
+    cov:clauseNumber "prod-26" ;
+    cov:clauseTitle "annotationAxis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-27 a cov:Clause ;
+    cov:clauseNumber "prod-27" ;
+    cov:clauseTitle "schemaAttributeAxis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-28 a cov:Clause ;
+    cov:clauseNumber "prod-28" ;
+    cov:clauseTitle "schemaElementAxis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-29 a cov:Clause ;
+    cov:clauseNumber "prod-29" ;
+    cov:clauseTitle "typeAxis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-30 a cov:Clause ;
+    cov:clauseNumber "prod-30" ;
+    cov:clauseTitle "attributeGroupAxis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-31 a cov:Clause ;
+    cov:clauseNumber "prod-31" ;
+    cov:clauseTitle "groupAxis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-32 a cov:Clause ;
+    cov:clauseNumber "prod-32" ;
+    cov:clauseTitle "identityConstraintAxis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-33 a cov:Clause ;
+    cov:clauseNumber "prod-33" ;
+    cov:clauseTitle "assertionAxis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-34 a cov:Clause ;
+    cov:clauseNumber "prod-34" ;
+    cov:clauseTitle "alternativeAxis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-35 a cov:Clause ;
+    cov:clauseNumber "prod-35" ;
+    cov:clauseTitle "notationAxis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-36 a cov:Clause ;
+    cov:clauseNumber "prod-36" ;
+    cov:clauseTitle "modelAxis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-37 a cov:Clause ;
+    cov:clauseNumber "prod-37" ;
+    cov:clauseTitle "anyAttributeAxis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-38 a cov:Clause ;
+    cov:clauseNumber "prod-38" ;
+    cov:clauseTitle "anyAxis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-39 a cov:Clause ;
+    cov:clauseNumber "prod-39" ;
+    cov:clauseTitle "facetAxis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-40 a cov:Clause ;
+    cov:clauseNumber "prod-40" ;
+    cov:clauseTitle "scopeAxis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-41 a cov:Clause ;
+    cov:clauseNumber "prod-41" ;
+    cov:clauseTitle "contextAxis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-42 a cov:Clause ;
+    cov:clauseNumber "prod-42" ;
+    cov:clauseTitle "substitutionGroupAxis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-43 a cov:Clause ;
+    cov:clauseNumber "prod-43" ;
+    cov:clauseTitle "baseTypeAxis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-44 a cov:Clause ;
+    cov:clauseNumber "prod-44" ;
+    cov:clauseTitle "itemTypeAxis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-45 a cov:Clause ;
+    cov:clauseNumber "prod-45" ;
+    cov:clauseTitle "memberTypeAxis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-46 a cov:Clause ;
+    cov:clauseNumber "prod-46" ;
+    cov:clauseTitle "primitiveTypeAxis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-47 a cov:Clause ;
+    cov:clauseNumber "prod-47" ;
+    cov:clauseTitle "keyAxis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-48 a cov:Clause ;
+    cov:clauseNumber "prod-48" ;
+    cov:clauseTitle "attributeUseAxis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-49 a cov:Clause ;
+    cov:clauseNumber "prod-49" ;
+    cov:clauseTitle "particleAxis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
+xsdref:Clause-prod-50 a cov:Clause ;
+    cov:clauseNumber "prod-50" ;
+    cov:clauseTitle "componentAxis" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xsdref:Clause-4-2-2  .
+
