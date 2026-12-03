@@ -1,0 +1,14 @@
+context PathInterpretationCtx /* Phase of one path interpretation. Machine state, not a gUFO class. */
+
+sets
+  Phase /* pending, identified, or failed. */
+
+constants
+  pending
+  identified
+  failed
+
+axioms
+  @phases partition(Phase,{pending},{identified},{failed}) /* The three phases are distinct. */
+
+end
