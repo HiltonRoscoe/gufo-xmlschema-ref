@@ -1,0 +1,24 @@
+machine PathInterpretation /* A processor identifies the schema component a designator designates, or the reference does not succeed. */
+
+sees PathInterpretationCtx
+
+variables
+  phase /* Phase of this interpretation. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event interpret /* Attempt the designator. A missing component on the path selects the failed after-state on the concrete machine. */
+  where
+  @grd_phase phase=pending
+  then
+  @act_phase phase :∈ {identified, failed}
+  end
+
+end

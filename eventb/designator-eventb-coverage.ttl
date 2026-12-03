@@ -1,0 +1,464 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xsdref: <https://hiltonroscoe.com/ns/gufo/xsdref#> .
+@prefix xptr: <https://hiltonroscoe.com/ns/gufo/xptr#> .
+@prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+
+# Sentences of W3C XML Schema Definition Language (XSD): Component Designators,
+# Candidate Recommendation 19 January 2010.
+# Not part of the reasoned ontology. The reasoned modules do not import
+# this document or https://hiltonroscoe.com/ns/gufo/eventb-coverage#.
+
+<https://hiltonroscoe.com/ns/gufo/xsdref#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XSD component designator Event-B coverage"@en ;
+    rdfs:comment "Behavioral sentences of the Candidate Recommendation of 19 January 2010. The closure document for a term declared in the designator module is https://hiltonroscoe.com/ns/gufo/xsdref#designators. Camille text is the sibling directory path-interpretation. This registry does not import the designator module."@en .
+
+# --- path interpretation ------------------------------------------------------
+
+xsdref:EventB-path-interpretation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3" ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "machine" ;
+    ebcov:subject xsdref:PathInterpretation ;
+    ebcov:rodinComponent "PathInterpretation.bum" ;
+    ebcov:rodinElement "interpret" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:action "phase :∈ {identified, failed}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xsdref#PathInterpretation; carrier: none; class: Transition; claim: phase=pending / phase=identified or phase=failed. A processor that supports xscd() identifies the schema component a designator designates, or the reference does not succeed. xsdref:interprets and xsdref:selects stay functional links. The source sequence, the position count, and the canonical-path construction are separate sentences."@en ;
+    rdfs:label "path interpretation abstract event"@en .
+
+xsdref:EventB-path-interpretation-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "PathInterpretationCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xsdref#PathInterpretation; carrier: none; class: Transition; claim: machine-state pending identified failed. Phase partition pending, identified, and failed is machine state. It is not a gUFO class."@en ;
+    rdfs:label "path interpretation phase"@en .
+
+xsdref:EventB-path-interpretation-phase-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "PathInterpretation.bum" ;
+    ebcov:rodinElement "phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xsdref#PathInterpretation; carrier: none; class: Transition; claim: phase=pending. The variable is the phase. It is not a schema component and not xsdref:DesignatedComponent."@en ;
+    rdfs:label "path interpretation phase variable"@en .
+
+xsdref:EventB-path-interpretation-identify a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3" ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xsdref:PathInterpretation ;
+    ebcov:rodinComponent "PathInterpretation_flag.bum" ;
+    ebcov:rodinElement "identify" ;
+    ebcov:refines "interpret" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "complete∈BOOL" ;
+    ebcov:guard "missing∈BOOL" ;
+    ebcov:guard "complete=TRUE" ;
+    ebcov:guard "missing=FALSE" ;
+    ebcov:action "phase ≔ identified" ;
+    ebcov:action "identifiedComponent ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xsdref#PathInterpretation; carrier: none; class: Transition; claim: phase=pending and the path is complete and references no missing component / phase=identified. A complete path that does not reference a missing component identifies one designated component. xsdref:DesignatedComponent stays the designatum. The flag is not that class."@en ;
+    rdfs:label "path interpretation identify"@en .
+
+xsdref:EventB-path-interpretation-fail-missing a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:clauseNumber "4.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xsdref:PathInterpretation ;
+    ebcov:rodinComponent "PathInterpretation_flag.bum" ;
+    ebcov:rodinElement "failMissing" ;
+    ebcov:refines "interpret" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "missing∈BOOL" ;
+    ebcov:guard "missing=TRUE" ;
+    ebcov:action "phase ≔ failed" ;
+    ebcov:action "identifiedComponent ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xsdref#PathInterpretation; carrier: none; class: Transition; claim: phase=pending and the path references a missing component / phase=failed. A missing component cannot be used to construct a valid path, and a component cannot be successfully referenced through a path that references one. The missing component is a guard, not a carrier. Its class is not imported."@en ;
+    rdfs:label "path interpretation missing-component failure"@en .
+
+xsdref:EventB-path-interpretation-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3" ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "PathInterpretation_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xsdref#PathInterpretation; carrier: none; class: Transition; claim: phase=identified⇔identifiedComponent=TRUE. Gluing invariant. The proof links an identification to the flag."@en ;
+    rdfs:label "path interpretation glue"@en .
+
+xsdref:EventB-path-interpretation-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "PathInterpretation_flag.bum" ;
+    ebcov:rodinElement "identifiedComponent" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xsdref#PathInterpretation; carrier: none; class: Transition; claim: identifiedComponent=TRUE. The flag records that a component was identified. It is not xsdref:DesignatedComponent and not a new class."@en ;
+    rdfs:label "path interpretation identification flag"@en .
+
+# --- recorded: checker rejections --------------------------------------------
+
+xsdref:EventB-identity-constraint-union a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#SchemaComponent; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xsdstr#. The schema is presumed to have an identity-constraint property whose value is the union of every identity-constraint component in the assembled schema. That property is constraints ≔ constraints ∪ assembled. EventBText rejects that assignment at '∪', so the union is recorded instead of being weakened to a Boolean. The components belong to the structures ontology, which this closure does not import."@en ;
+    rdfs:label "identity-constraint union"@en .
+
+xsdref:EventB-source-elided a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3" ;
+    ebcov:clauseNumber "4.4.27" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xsdref#PathInterpretation; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#SchemaComponent; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xsdstr#. A path S1/S2 gathers the components selected by S1 followed by the components the elided-component axis selects from them. That gathering is sources ≔ selected+elided. EventBText rejects that assignment at '+', so the sequence is recorded instead of being weakened to the identified flag. The components are not imported. xsdref:elidedComponentAxis stays the axis token."@en ;
+    rdfs:label "slash step source sequence"@en .
+
+xsdref:EventB-source-component-axis a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3" ;
+    ebcov:clauseNumber "4.4.26" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xsdref#PathInterpretation; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#SchemaComponent; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xsdstr#. A path S1//S2 gathers the components selected by S1 followed by the component axis applied to that sequence. That gathering is sources ≔ selected+reached. EventBText rejects that assignment at '+', so the sequence is recorded instead of being weakened to the identified flag. The after-sequence is the component-axis closure, not the elided-component sequence."@en ;
+    rdfs:label "double-slash source sequence"@en .
+
+xsdref:EventB-position-count a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xsdref:PositionalPredicate ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xsdref#PathInterpretation; carrier: none; class: Transition; claim: counting from 1 / index ≔ index+1. A positional predicate is true when the target's place in the sequence selected by the axis and the name test equals the positive integer, and counting starts at 1. https://hiltonroscoe.com/ns/gufo/xsdref#EventB-path-interpretation already has this event, and its after-values are identified and failed, not the place in the sequence. EventBText rejects that assignment at '+', so the count is recorded instead of being weakened to the identified flag. xsdref:predicateIndex stays the integer written on the predicate."@en ;
+    rdfs:label "positional count"@en .
+
+xsdref:EventB-canonical-construction a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:clauseNumber "4.6.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xsdref:CanonicalSchemaComponentPath ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdref#CanonicalSchemaComponentPath; class: Transition; claim: a permitted next step / path ≔ path+step. Canonical construction walks the component graph and appends one permitted step. Traversal from the schema component is allowed. The listed relationships, including scope, substitution-group affiliation, primitive type, referenced key, and a named base type, are forbidden, and particle and attributeUse are allowed only as the last step. EventBText rejects that assignment at '+', so the construction is recorded instead of being weakened to a Boolean. The graph that decides which step is permitted is not imported. xsdref:CanonicalStep stays the syntactic step."@en ;
+    rdfs:label "canonical path construction"@en .
+
+xsdref:EventB-base-type-set a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#SchemaComponent; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xsdstr#. The base type set is built by adding the base type definition and repeating until anyType in the XML Schema namespace. That step is base ≔ base ∪ {parent}. EventBText rejects that assignment at '∪', so the set is recorded instead of being weakened to a Boolean. The extended base type set, the base facet set, the base attribute-use set, the particle set, and the base particle set are further unions over the same unimported graph. The ancestor set adds the current component to the components already on the canonical path."@en ;
+    rdfs:label "base type set"@en .
+
+# --- recorded: undetermined and not imported ---------------------------------
+
+xsdref:EventB-goals a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:clauseNumber "2.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xsdref:ComponentDesignatorLanguage ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdref#ComponentDesignatorLanguage; class: Undetermined; claim: unresolved. The goals and use cases are not normative. They name desired comparisons and references and do not choose one processor after-state."@en ;
+    rdfs:label "goals and use cases"@en .
+
+xsdref:EventB-assembly-convention a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xsdref:SchemaDesignator ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdref#SchemaDesignator; class: Undetermined; claim: unresolved. Several conventions can yield one URI for an assembled schema, and this Candidate Recommendation declines to choose which one. The media type of a dereferenced schema is likewise not chosen here."@en ;
+    rdfs:label "schema assembly convention"@en .
+
+xsdref:EventB-character-mapping a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xsdref:CanonicalSchemaComponentDesignator ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdref#CanonicalSchemaComponentDesignator; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/utf8#. A canonical designator is a URI obtained by the LEIRI-to-IRI rules, then the IRI-to-URI mapping, then syntax-based normalization. The LEIRI Note of 3 November 2008 has no ontology. The mapping and the normalization are the procedures gufo-rfc3987-iri and gufo-rfc3986-uri left unrefined, and they are not restated. UTF-8 percent-encoding is not imported. The result is not replaced by a phase flag. xsdref:CanonicalSchemaComponentDesignator stays a subclass of uri:URI."@en ;
+    rdfs:label "canonical character mapping"@en .
+
+xsdref:EventB-cycle-care a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:clauseNumber "4.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xsdref#PathInterpretation; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#SchemaComponent; class: Undetermined; claim: unresolved. The component graph may contain cycles, and an implementation must take care when a path matches a set. The edition does not choose the after-state of that care. The components are not a carrier in this closure."@en ;
+    rdfs:label "cycle handling"@en .
+
+xsdref:EventB-incomplete-source a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3.1" ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xsdref:IncompleteSchemaComponentPath ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xsdref#PathInterpretation; carrier: https://hiltonroscoe.com/ns/gufo/xsdref#IncompleteSchemaComponentPath; class: Undetermined; claim: unresolved. An incomplete path is interpreted from an initial source component that a host specification must define. This Candidate Recommendation does not choose that component. Inside this specification a schema component path is complete unless a sentence says otherwise."@en ;
+    rdfs:label "incomplete path source"@en .
+
+xsdref:EventB-infoset-namespaces a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/infoset#ElementInformationItem; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/infoset#. In an XML document the prefixes of a path use the in-scope namespaces of the element information item. Section 4.3.2 names that property and no dated edition, and the information-set ontology is not imported. When the path is a schema component designator, the xmlns() scheme defines the bindings. That update is https://hiltonroscoe.com/ns/gufo/xptr#EventB-binding-override on the XPointer development and is not restated. A host may supply a default namespace; which binding that is remains the host's choice."@en ;
+    rdfs:label "in-scope namespaces"@en .
+
+xsdref:EventB-form-namespace a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#SchemaComponent; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xsdstr#. A local attribute whose form is unqualified has an empty target namespace, so its QName has no prefix. Form, element form default, and attribute form default are properties of the unimported component model."@en ;
+    rdfs:label "unqualified form"@en .
+
+xsdref:EventB-axis-targets a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.1" ;
+    ebcov:clauseNumber "4.4" ;
+    ebcov:clauseNumber "4.4.1" ;
+    ebcov:clauseNumber "4.4.2" ;
+    ebcov:clauseNumber "4.4.3" ;
+    ebcov:clauseNumber "4.4.4" ;
+    ebcov:clauseNumber "4.4.5" ;
+    ebcov:clauseNumber "4.4.6" ;
+    ebcov:clauseNumber "4.4.7" ;
+    ebcov:clauseNumber "4.4.8" ;
+    ebcov:clauseNumber "4.4.9" ;
+    ebcov:clauseNumber "4.4.10" ;
+    ebcov:clauseNumber "4.4.11" ;
+    ebcov:clauseNumber "4.4.12" ;
+    ebcov:clauseNumber "4.4.13" ;
+    ebcov:clauseNumber "4.4.14" ;
+    ebcov:clauseNumber "4.4.15" ;
+    ebcov:clauseNumber "4.4.16" ;
+    ebcov:clauseNumber "4.4.17" ;
+    ebcov:clauseNumber "4.4.18" ;
+    ebcov:clauseNumber "4.4.19" ;
+    ebcov:clauseNumber "4.4.20" ;
+    ebcov:clauseNumber "4.4.21" ;
+    ebcov:clauseNumber "4.4.22" ;
+    ebcov:clauseNumber "4.4.23" ;
+    ebcov:clauseNumber "4.4.24" ;
+    ebcov:clauseNumber "4.4.25" ;
+    ebcov:clauseNumber "4.4.26" ;
+    ebcov:clauseNumber "4.4.27" ;
+    ebcov:clauseNumber "B" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xsdref:Axis ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#SchemaComponent; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xsdstr#. Each axis names one direction along a schema-component property: annotation, attribute, element, type, attribute group, group, identity constraint, assertion, alternative, notation, model, wildcard, facet, scope, context, substitution group, base type, item type, member type, primitive type, key, attribute use, particle, component, or the current component. The elided-component axis has no step syntax. The properties and the components they reach are the structures model, which is not imported. The axis tokens themselves stay the enumeration."@en ;
+    rdfs:label "axis targets"@en .
+
+xsdref:EventB-accessors a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.5" ;
+    ebcov:clauseNumber "4.5.2" ;
+    ebcov:clauseNumber "4.5.3" ;
+    ebcov:clauseNumber "4.5.4" ;
+    ebcov:clauseNumber "4.5.5" ;
+    ebcov:clauseNumber "4.5.6" ;
+    ebcov:clauseNumber "4.5.7" ;
+    ebcov:clauseNumber "4.5.8" ;
+    ebcov:clauseNumber "4.5.9" ;
+    ebcov:clauseNumber "A" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xsdref:Accessor ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#SchemaComponent; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xsdstr#. The accessors return names, varieties, children, linked components, terms, scope, assertions, and annotations by walking component properties, and appendix A retabulates that graph. The order of a result sequence is part of the same walk. The properties belong to the structures model, which is not imported. xsdref:Accessor stays the name of the operation."@en ;
+    rdfs:label "accessor walks"@en .
+
+xsdref:EventB-simple-type-owner a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.5.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xsdref:DesignatedSimpleTypeDefinition ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#SimpleTypeDefinition; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xsddt#. A path may designate a simple type definition. That class is aligned and is not a superclass, and the datatypes ontology is not imported. The kind name simple-type-definition stays an individual of xsdref:ComponentKindName."@en ;
+    rdfs:label "simple type owner"@en .
+
+xsdref:EventB-particle-sameness a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#SchemaComponent; class: Undetermined; claim: unresolved. Two particles are the same when an implementation reports them as the same. The edition says a later revision of XML Schema will specify that report, and it does not choose the report here. Facet sameness by kind and value, and attribute-use sameness by name and namespace, are stated; particle sameness is not."@en ;
+    rdfs:label "particle sameness"@en .
+
+xsdref:EventB-host-choices a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:clauseNumber "5.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xsdref:HostPathSpecification ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdref#HostPathSpecification; class: Undetermined; claim: unresolved. A host must state how the target schema is identified, how namespace binding applies, whether only canonical paths are permitted, whether only complete paths are permitted, which extension axes exist, and which extension accessors exist. This Candidate Recommendation defines none of those choices. The seven obligation individuals stay the enumeration."@en ;
+    rdfs:label "host path choices"@en .
+
+xsdref:EventB-bibliography a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "D.1" ;
+    ebcov:clauseNumber "D.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The normative bibliography names the structures and datatypes editions this module does not import, the URI and IRI editions the spine does import, the XPointer recommendations, and the LEIRI Note, which has no ontology. The primer and DOM Level 3 Core are non-normative and have no ontology here. None of these entries is a processor after-state."@en ;
+    rdfs:label "bibliography"@en .
+
+# --- left in OWL --------------------------------------------------------------
+
+xsdref:EventB-publication a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "status" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdref:CandidateRecommendationPublication ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdref#CandidateRecommendationPublication; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/markup#NormativePublication. The tracked text is a Candidate Recommendation, disjoint from a recommendation, an international standard, a technical corrigendum, and an erratum. That fact has no before and no after."@en ;
+    rdfs:label "candidate recommendation"@en .
+
+xsdref:EventB-language a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "abstract" ;
+    ebcov:clauseNumber "1" ;
+    ebcov:clauseNumber "2.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdref:ComponentDesignatorLanguage ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdref#ComponentDesignatorLanguage; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/markup#FormalLanguage. The language is the rule-set of designators and paths. It is disjoint from a designator. The introduction states that rule-set and does not order two events."@en ;
+    rdfs:label "designator language"@en .
+
+xsdref:EventB-designator-parts a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:clauseNumber "prod-1" ;
+    ebcov:clauseNumber "prod-2" ;
+    ebcov:clauseNumber "prod-3" ;
+    ebcov:clauseNumber "prod-4" ;
+    ebcov:clauseNumber "prod-5" ;
+    ebcov:clauseNumber "prod-6" ;
+    ebcov:clauseNumber "prod-7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdref:SchemaComponentDesignator ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdref#AbsoluteSchemaComponentDesignator; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/xsdref#hasSchemaDesignator. An absolute designator has one schema designator and one relative designator. The relative designator is an XPointer scheme-based pointer whose parts are xmlns() parts followed by one xscd() part. Those parts are present together. A schema designator and a non-canonical absolute designator are not URIs, because a character outside US-ASCII may occur, and they align with an IRI without being subclasses of it. xptr:XmlnsPointerPart is reused and not redeclared."@en ;
+    rdfs:label "designator parts"@en .
+
+xsdref:EventB-canonical-class a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdref:CanonicalSchemaComponentDesignator ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdref#CanonicalSchemaComponentDesignator; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/uri#URI. The canonical designator is a URI and has one canonical path. The imported ontology already states that a URI is an IRI, and that subclass is not restated. The mapping that produces the URI is a separate sentence."@en ;
+    rdfs:label "canonical designator class"@en .
+
+xsdref:EventB-designator-equality a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdref:DesignatorEquality ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdref#DesignatorEquality; class: Classification; claim: cardinality https://hiltonroscoe.com/ns/gufo/xsdref#equates. Two designators are equal when they are absolute and their URIs are equal, or when they are relative to the same schema and their paths are equal. The equality relates two designators. A string comparison can miss equivalent prefixes; that does not make equality a phase. A designator is an abstract individual, so the equality is not a relator."@en ;
+    rdfs:label "designator equality"@en .
+
+xsdref:EventB-path-shape a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:clauseNumber "4.2.2" ;
+    ebcov:clauseNumber "4.2.3" ;
+    ebcov:clauseNumber "4.7" ;
+    ebcov:clauseNumber "6.1" ;
+    ebcov:clauseNumber "6.2" ;
+    ebcov:clauseNumber "6.3" ;
+    ebcov:clauseNumber "prod-8" ;
+    ebcov:clauseNumber "prod-9" ;
+    ebcov:clauseNumber "prod-10" ;
+    ebcov:clauseNumber "prod-11" ;
+    ebcov:clauseNumber "prod-12" ;
+    ebcov:clauseNumber "prod-13" ;
+    ebcov:clauseNumber "prod-14" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdref:SchemaComponentPath ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdref#SchemaComponentPath; class: Shape; claim: order https://hiltonroscoe.com/ns/gufo/xsdref#Step. A path is a series of steps separated by the step separator or the component-axis separator. The steps are present together. Two paths are equal when they have the same number of steps and equal steps in that order. Path equality is not component identity. The examples, including the purchase-order paths, illustrate that shape. A step that replaces the source sequence is a separate sentence."@en ;
+    rdfs:label "path step order"@en .
+
+xsdref:EventB-step-classes a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3" ;
+    ebcov:clauseNumber "4.6.1" ;
+    ebcov:clauseNumber "prod-15" ;
+    ebcov:clauseNumber "prod-16" ;
+    ebcov:clauseNumber "prod-17" ;
+    ebcov:clauseNumber "prod-18" ;
+    ebcov:clauseNumber "prod-19" ;
+    ebcov:clauseNumber "prod-20" ;
+    ebcov:clauseNumber "prod-21" ;
+    ebcov:clauseNumber "prod-22" ;
+    ebcov:clauseNumber "prod-23" ;
+    ebcov:clauseNumber "prod-24" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdref:Step ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdref#Step; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/xsdref#hasAxis. A step has one axis, at most one name test, and at most one positional predicate. A name test is a QName, a wildcard, or the anonymous token. Canonical syntax forbids abbreviations, wildcards, and any prefix other than p, and it keeps particle and attributeUse out of every step but the last as an order the axioms do not state. Those restrictions have no before and no after."@en ;
+    rdfs:label "step structure"@en .
+
+xsdref:EventB-axes-enumeration a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2.1" ;
+    ebcov:clauseNumber "4.4" ;
+    ebcov:clauseNumber "B" ;
+    ebcov:clauseNumber "prod-25" ;
+    ebcov:clauseNumber "prod-26" ;
+    ebcov:clauseNumber "prod-27" ;
+    ebcov:clauseNumber "prod-28" ;
+    ebcov:clauseNumber "prod-29" ;
+    ebcov:clauseNumber "prod-30" ;
+    ebcov:clauseNumber "prod-31" ;
+    ebcov:clauseNumber "prod-32" ;
+    ebcov:clauseNumber "prod-33" ;
+    ebcov:clauseNumber "prod-34" ;
+    ebcov:clauseNumber "prod-35" ;
+    ebcov:clauseNumber "prod-36" ;
+    ebcov:clauseNumber "prod-37" ;
+    ebcov:clauseNumber "prod-38" ;
+    ebcov:clauseNumber "prod-39" ;
+    ebcov:clauseNumber "prod-40" ;
+    ebcov:clauseNumber "prod-41" ;
+    ebcov:clauseNumber "prod-42" ;
+    ebcov:clauseNumber "prod-43" ;
+    ebcov:clauseNumber "prod-44" ;
+    ebcov:clauseNumber "prod-45" ;
+    ebcov:clauseNumber "prod-46" ;
+    ebcov:clauseNumber "prod-47" ;
+    ebcov:clauseNumber "prod-48" ;
+    ebcov:clauseNumber "prod-49" ;
+    ebcov:clauseNumber "prod-50" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdref:BuiltInAxis ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdref#BuiltInAxis; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/xsdref#currentComponentAxis. The twenty-six built-in axes are one enumeration, and their names are in no namespace. currentComponent and component are built-in axes and are not canonical axes. The elided-component axis is implicit and is not a step axis. What each axis reaches is a separate sentence."@en ;
+    rdfs:label "built-in axes"@en .
+
+xsdref:EventB-kind-names a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2.1" ;
+    ebcov:clauseNumber "4.5.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdref:ComponentKindName ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdref#ComponentKindName; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/xsdref#elementDeclarationKind. A component-kind name is an expanded name in http://www.w3.org/2009/xmlschema-ref. The seventeen kind names are one enumeration. xsdref:hasKind stays a functional link from a designated component to one kind name. The name is not the schema component."@en ;
+    rdfs:label "component kind names"@en .
+
+xsdref:EventB-designatum a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:clauseNumber "4.3" ;
+    ebcov:clauseNumber "C" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdref:DesignatedComponent ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdref#DesignatedComponent; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/xsdref#hasKind. A designated component is an abstract individual, not a type, and not a schema-component class. A complete path selects one of them. Element declarations, simple type definitions, particles, and the schema itself are that same designatum. The alignment to the structures component is not a subclass."@en ;
+    rdfs:label "designated component"@en .
+
+xsdref:EventB-path-equality a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdref:PathEquality ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdref#PathEquality; class: Classification; claim: cardinality https://hiltonroscoe.com/ns/gufo/xsdref#equates. Path equality relates two paths. Steps are equal when the axis, the name test, and the predicate are equal. Two canonical paths to one component are equal, and two paths to one component need not be. The equality is not a relator."@en ;
+    rdfs:label "path equality"@en .
+
+xsdref:EventB-obligations a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdref:PathHostObligation ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdref#PathHostObligation; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/xsdref#obligationTargetSchema. A host path specification states the seven obligations: target schema, namespace binding, canonical only, complete only, initial source, extension axes, and extension accessors. xsdref:hasObligation stays the link. Which value a host picks is a separate sentence."@en ;
+    rdfs:label "host obligations"@en .
+
+xsdref:EventB-processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdref:XscdProcessor ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdref#XscdProcessor; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/xsdref#supportsScheme. An xscd processor is a kind of object, disjoint from the interpretation event, and it supports the xscd() scheme. xsdref:DesignatorConformance is the constraint, not the processor and not the run. Conformance to the xmlns() scheme is the XPointer sentence and is not restated."@en ;
+    rdfs:label "xscd processor"@en .
+
+xsdref:EventB-extensions a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3" ;
+    ebcov:clauseNumber "prod-22" ;
+    ebcov:clauseNumber "prod-23" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdref:ExtensionAxis ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdref#ExtensionAxis; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xsdref#BuiltInAxis. An extension axis is named by a QName, and an extension accessor is invoked by a QName. This Candidate Recommendation defines none of either. The syntax that allows them is part of the step. Adding an axis when the component model changes is not a determined after-state of this edition."@en ;
+    rdfs:label "extension axes"@en .
+
+xsdref:EventB-examples a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1" ;
+    ebcov:clauseNumber "6.2" ;
+    ebcov:clauseNumber "6.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdref:SchemaComponentPath ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdref#SchemaComponentPath; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/xsdref#selects. The purchase-order examples are illustrations of paths already classified. They do not add an enabling condition or an after-state."@en ;
+    rdfs:label "examples"@en .
+
+xsdref:EventB-glossary a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "C" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdref:SchemaComponentDesignator ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdref#SchemaComponentDesignator; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xsdref#SchemaComponentPath. The glossary restates the designator, the path, and the designated component. It adds no enabling condition and no after-state."@en ;
+    rdfs:label "glossary"@en .
+
+xsdref:EventB-default-arc a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdref:DefaultArc ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdref#DefaultArc; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/xsdref#arcLabel. A default arc is a named direction in the description of the component graph. The arc is present with its label. The walk that follows it is a separate sentence."@en ;
+    rdfs:label "default arc"@en .

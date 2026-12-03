@@ -16,6 +16,8 @@ The gate is the OWL 2 DL profile, HermiT consistency and coherence, gUFO SHACL, 
 
 Definitions in the Turtle are original wording. `xsdref:specQuote` is declared and unused.
 
+Event-B reads the same Candidate Recommendation. The closure document for a term declared in the designator module is `https://hiltonroscoe.com/ns/gufo/xsdref#designators`, which imports the spine, and through it gUFO, markup, the URI ontology, the IRI ontology, and the XPointer pointer module. Structures, datatypes, the information set, UTF-8, and the LEIRI Note are not imported. Markup, RFC 3986, RFC 3987, and XPointer already have their readings on main and are not restated. Camille text under `eventb/path-interpretation/` is the source. The registry is `eventb/designator-eventb-coverage.ttl`. It imports the Event-B coverage vocabulary and does not import the designator module. One development discharges a before and an after: path interpretation ends identified or failed, and a path that references a missing component does not succeed. The source sequences, the positional count, the canonical-path construction, the identity-constraint union, and the base-type set stay recorded because the checker rejects `+` or `∪`.
+
 When the gate fails, use `skills/ontology-inconsistency-triage/`. Fix a modeling error. Stop when the specification text does not force the reading.
 
 
@@ -33,6 +35,7 @@ ontology/extracted-manifest.txt  re-extraction of references/, absent until an e
 ontology/provisions.tsv        requirement rows from that extraction
 cq/                            competency-question catalogs the gate executes
 docs/clause-map.md             clause to phase map, written before any class
+eventb/                        Camille development and the Event-B coverage registry
 tests are under src/test/java
 skills/ontology-inconsistency-triage/
 ci/gate.ps1
