@@ -1,0 +1,52 @@
+machine PathInterpretation_flag /* Concrete outcomes of PathInterpretation. phase is retained. identifiedComponent records that a component was identified. */
+
+refines PathInterpretation
+
+sees PathInterpretationCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  identifiedComponent /* True exactly when the outcome is an identification. Not a second component class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+  @typing_identified identifiedComponent∈BOOL /* The identification flag is Boolean. */
+  @glue phase=identified⇔identifiedComponent=TRUE /* An identification is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_identified identifiedComponent ≔ FALSE
+  end
+
+  event identify /* A complete path that does not reference a missing component identifies one schema component. */
+  refines interpret
+  any
+    complete
+    missing
+  where
+  @grd_phase phase=pending
+  @grd_completeType complete∈BOOL
+  @grd_missingType missing∈BOOL
+  @grd_complete complete=TRUE
+  @grd_missing missing=FALSE
+  then
+  @act_phase phase ≔ identified
+  @act_identified identifiedComponent ≔ TRUE
+  end
+
+  event failMissing /* A path that references a missing component does not successfully reference a schema component. */
+  refines interpret
+  any
+    missing
+  where
+  @grd_phase phase=pending
+  @grd_missingType missing∈BOOL
+  @grd_missing missing=TRUE
+  then
+  @act_phase phase ≔ failed
+  @act_identified identifiedComponent ≔ FALSE
+  end
+
+end
